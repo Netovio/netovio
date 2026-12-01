@@ -798,6 +798,22 @@
 .nv-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:18px}
 .nv-check{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-top:16px}
 </style>
+<style id="mk-agenda-responsive">
+#modal-mk-agenda { padding: 0; }
+#modal-mk-agenda > .modal-box {
+  box-sizing: border-box; width: min(96vw, 160dvh); height: auto;
+  aspect-ratio: 16 / 9; max-width: none; max-height: 94dvh;
+  padding: 0; gap: 0; overflow: hidden;
+}
+#modal-mk-agenda .modal-header { flex: 0 0 auto; justify-content: flex-end; padding: 0 8px; margin: 0; min-height: 44px; }
+#modal-mk-agenda .modal-header button { min-width: 44px; min-height: 44px; }
+#modal-mk-agenda .modal-box > div:last-child { min-height: 0; border: 0 !important; border-radius: 0 !important; }
+#mk-agenda-frame { display: block; }
+@media (max-width: 768px), (pointer: coarse) and (max-height: 600px) {
+  #modal-mk-agenda > .modal-box { width: 100%; height: 100vh; height: 100dvh; max-height: none; aspect-ratio: auto; border: 0; border-radius: 0; padding-bottom: env(safe-area-inset-bottom); }
+  #modal-mk-agenda .modal-header { padding-top: env(safe-area-inset-top); padding-right: max(8px, env(safe-area-inset-right)); }
+}
+</style>
 </head>
 <body>
 
@@ -1115,8 +1131,7 @@
   <div class="modal-backdrop" id="modal-mk-agenda" onclick="closeModalOnBackdrop(event, 'modal-mk-agenda')">
     <div class="modal-box wide">
       <div class="modal-header">
-        <span style="font-weight:800;">🔗 Mk Agenda</span>
-        <button class="btn-ghost" onclick="closeMkAgenda()">✕</button>
+        <button class="btn-ghost" onclick="closeMkAgenda()" aria-label="Fechar MK Agenda" title="Fechar">✕</button>
       </div>
       <div style="flex:1; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.1);">
         <iframe id="mk-agenda-frame" style="width:100%; height:100%; border:none;"></iframe>

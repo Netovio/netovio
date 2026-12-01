@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Netovio - Quadro, Canais, Calendário Pop-up & Apps</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAADMUlEQVRYhcWWTWhUVxTHf+fNTMZxZkyTiSE0KAqiCNmkCprElQGL2CputAaJZt+CDeLC+BE0AxYsNQu3YhSkiFqkFVQQsjCZpKCCGFAQjJbYqMlYnZkkTua942LeJJPP+XCS/nf33HPu+b1zz7v3wv8smc14pO6d36XSJMguYD1QDjhyXDsBvBbhgWXpZVcocLMVsTICHK8N/6Bou520kAohVlNb1/JncwK01A0dFZW22cAKpLAKO4JdgZ4ZAPaXX1nA5CkNKcbGYHfJSwAnJPdcVdsLmXzVhiI2N3gA6LkySv+DeGqqTLAuAPUABoBLpYkC7/mmfR48xQaeYoNN+zzTp7ceqx3eBnYF7G6foertbqrqi+jrjPPwr09ZJU7FqDtTMbURuOu0R+unT5dWGuxu8SICa2tcuNxC7/WxeZdMj4l+hJdPTdRMbsFMyRawK8As5S8udyBpH7Hj56WMjykPb81difQY3zLovTTCi0fjc7lXgt0DZHHIiMDOI17W1bkyuWYrZzpAVnI4Ye9pH6uqnZmds1ROAAAut7D/Fz9frysMRNYA4YHJY9ztFRp/9VG2Mtfr4QsA/jwb4/nfkw3lLTFoavfzVUXORcwPwByH31uiDDxNTNiWlRscPOfHV5o/RE6Rn0aUS80R3vabE7bACgcHfvOzxJffKZ4z+sgHpeNQhP/+neyJijUOGs74cLoXAQDg4zuLjuYIsfeTEKurXXzX7F0cAIChVyYXD0UYjeiErbQy9+W+qIUHn5tcPhwhPqqZnRcCAOCfJwmunoxiJjL7zgeQZ3hSz7rGuRGMojOenPPKTAd4PX32w1sTtSurmhzPp8d349w6NzIxziLmDaSuY9H7qDSkz4YHLP4IxqiqL+LJvfiUo3gu9V4fIz6qVG3NHKPQB/Yb8ETN8LeWcDtjhkJK9ce2UNl5A+BUKHAHlc5FSy4MOt1WB6T9Bc7kw3RoEdIryk+tneXRKQCtPSX9KnwPhBcyuaocbesOXEsZppwDwa5AD2LVAt0FTy0MAnuCodIzU82zg8qxmuFdYkijKt+QfEDm+gQygTcKfaJ6cyyWuHj2cUUsD/SF1WfEBxa7PouKoAAAAABJRU5ErkJggg==">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #09090b;
+      --surface-dark: #141417;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --accent-blue: #3b82f6;
+
+      --list-amber-bg: #3b2a0c;
+      --list-amber-text: #fbbf24;
+      --list-green-bg: #0f3626;
+      --list-green-text: #4ade80;
+      --list-olive-bg: #292612;
+      --list-olive-text: #e4e4e7;
+      --list-default-bg: #18181b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= TELA DE LOGIN / CADASTRO (@ + SENHA) DE PRIMEIRA ================= */
+    #auth-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.98);
+      backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 390px;
+      background: #141418;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .auth-tabs {
+      display: flex;
+      background: #09090b;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .auth-tab {
+      flex: 1;
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .auth-tab.active {
+      background: #27272a;
+      color: #ffffff;
+    }
+
+    .auth-title { font-size: 1.25rem; font-weight: 800; text-align: center; }
+    .auth-sub { font-size: 0.78rem; color: var(--text-muted); text-align: center; line-height: 1.4; }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .field-group label { font-size: 0.75rem; font-weight: 700; color: #d4d4d8; }
+
+    .input-dark {
+      width: 100%;
+      background: #09090b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .input-dark:focus { border-color: var(--accent-blue); }
+
+    /* ================= TOP BAR ================= */
+    .top-bar {
+      height: 54px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .search-wrapper {
+      width: 100%;
+      max-width: 680px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      width: 16px;
+      height: 16px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      background: #141417;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 0 14px 0 38px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .search-input::placeholder { color: var(--text-muted); }
+    .search-input:focus { border-color: var(--accent-blue); background: #1a1a1f; }
+
+    /* ================= WORKSPACE ================= */
+    .workspace {
+      flex: 1;
+      display: flex;
+      padding: 0 16px 84px 16px;
+      gap: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ================= CAIXA DE ENTRADA + CANAIS ================= */
+    .inbox-panel {
+      width: 295px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #6d28d9 0%, #9333ea 52%, #7e22ce 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .inbox-header {
+      padding: 13px 15px;
+      background: rgba(20, 10, 40, 0.58);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .inbox-header-left { display: flex; align-items: center; gap: 8px; }
+
+    .inbox-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      gap: 12px;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      background: rgba(15, 7, 32, 0.35);
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .channel-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .channel-btn:hover { background: rgba(255, 255, 255, 0.22); transform: translateY(-1px); }
+
+    .channel-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.35);
+      flex-shrink: 0;
+    }
+    .channel-dot.online { background: #4ade80; box-shadow: 0 0 6px #4ade80; }
+
+    .inbox-input {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #ffffff;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .inbox-input::placeholder { color: rgba(255, 255, 255, 0.68); }
+
+    .inbox-empty-state {
+      text-align: center;
+      margin-top: 12px;
+      padding: 0 8px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    .inbox-empty-state h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 6px; }
+    .inbox-empty-state p { font-size: 0.78rem; line-height: 1.4; color: rgba(255, 255, 255, 0.8); }
+
+    .inbox-cards { display: flex; flex-direction: column; gap: 8px; }
+
+    /* ================= QUADRO PRINCIPAL ================= */
+    .board-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #09090b;
+    }
+
+    .board-header {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px 12px 4px;
+      flex-shrink: 0;
+    }
+
+    .board-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .board-title:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .board-actions { display: flex; align-items: center; gap: 8px; }
+
+    .sync-status {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+
+    .user-avatar {
+      padding: 0 10px;
+      height: 28px;
+      border-radius: 999px;
+      background: #e4e4e7;
+      color: #09090b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.74rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* LISTAS */
+    .lists-wrapper {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 12px;
+    }
+
+    .list-column {
+      width: 272px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      max-height: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .theme-amber { background-color: var(--list-amber-bg); color: var(--list-amber-text); }
+    .theme-green { background-color: var(--list-green-bg); color: var(--list-green-text); }
+    .theme-olive { background-color: var(--list-olive-bg); color: var(--list-olive-text); }
+    .theme-dark  { background-color: var(--list-default-bg); color: var(--text-main); }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 10px 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .list-header-right { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; opacity: 0.85; }
+
+    .list-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+      min-height: 12px;
+    }
+
+    /* CARTÃO */
+    .card-item {
+      background: rgba(15, 15, 19, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f4f4f5;
+      font-size: 0.84rem;
+      cursor: grab;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .card-item:hover { border-color: rgba(255, 255, 255, 0.3); }
+    .card-item.dragging { opacity: 0.45; }
+
+    .card-labels { display: flex; gap: 5px; margin-bottom: 6px; flex-wrap: wrap; }
+    .card-label-pill { height: 6px; width: 32px; border-radius: 3px; }
+
+    .card-media-preview {
+      margin-top: 8px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #09090b;
+    }
+    .card-media-preview img,
+    .card-media-preview video {
+      width: 100%;
+      max-height: 140px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+    }
+
+    .card-badge {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .add-card-trigger {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+    .add-card-trigger:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .add-card-form { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; }
+    .add-card-textarea {
+      width: 100%;
+      background: rgba(15, 15, 19, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: #ffffff;
+      font-size: 0.84rem;
+      resize: none;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #2563eb; }
+
+    .btn-ghost {
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 5px 8px;
+      opacity: 0.75;
+    }
+    .btn-ghost:hover { opacity: 1; }
+
+    .add-list-column {
+      width: 272px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+    .add-list-column:hover { background: rgba(255, 255, 255, 0.14); }
+
+    .secondary-view {
+      flex: 1;
+      background: #121216;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    /* ================= DOCK INFERIOR COM APPS ================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c1c21;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      z-index: 50;
+      max-width: 98vw;
+      overflow-x: auto;
+    }
+
+    .dock-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #d4d4d8;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      white-space: nowrap;
+    }
+    .dock-item:hover { background: rgba(255, 255, 255, 0.08); color: #ffffff; }
+    .dock-item.active { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
+
+    .dock-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.12);
+      margin: 0 3px;
+      flex-shrink: 0;
+    }
+
+    /* ================= POP-UPS / MODAIS ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 14px;
+    }
+
+    .modal-box {
+      background: #18181c;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      color: #f4f4f5;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-box.wide {
+      max-width: 860px;
+      height: 85vh;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-title-input {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 6px;
+      outline: none;
+    }
+    .modal-title-input:focus { border-color: var(--accent-blue); background: #09090b; }
+
+    .modal-section label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .modal-textarea {
+      width: 100%;
+      background: #0f0f13;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f4f4f5;
+      font-size: 0.84rem;
+      min-height: 74px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .label-picker { display: flex; gap: 8px; flex-wrap: wrap; }
+    .color-swatch {
+      width: 32px;
+      height: 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .color-swatch.selected { border-color: #ffffff; transform: scale(1.08); }
+
+    .modal-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .modal-select, .modal-date {
+      background: #0f0f13;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #f4f4f5;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      outline: none;
+      flex: 1;
+    }
+
+    .media-gallery-edit {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .media-thumb-box {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #09090b;
+      height: 85px;
+    }
+    .media-thumb-box img, .media-thumb-box video { width: 100%; height: 100%; object-fit: cover; }
+    .media-remove-btn {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: rgba(239, 68, 68, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cal-popup-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .cal-day-header { text-align: center; font-size: 0.72rem; font-weight: 700; color: var(--text-muted); }
+    .cal-cell {
+      background: #111115;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 9px;
+      min-height: 62px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+    }
+    .cal-cell:hover { border-color: rgba(255,255,255,0.28); }
+    .cal-cell.selected { border-color: #3b82f6; background: rgba(59, 130, 246, 0.12); }
+    .cal-cell-num { font-size: 0.74rem; font-weight: 700; color: #d4d4d8; }
+    .cal-dot-row { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 2px; }
+    .cal-dot { width: 6px; height: 6px; border-radius: 50%; background: #3b82f6; }
+    .cal-dot.card-dot { background: #eab308; }
+
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .calc-btn {
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #222228;
+      color: #fff;
+      cursor: pointer;
+    }
+    .calc-btn:hover { background: #2f2f37; }
+    .calc-op { background: #3b82f6; border-color: #2563eb; }
+    .calc-eq { background: #10b981; border-color: #059669; }
+    .calc-clr { background: #ef4444; border-color: #dc2626; }
+
+    .fin-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .fin-box {
+      background: #111115;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .fin-box span { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; display: block; }
+    .fin-box strong { font-size: 0.95rem; margin-top: 4px; display: block; }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger:hover { background: #ef4444; color: #fff; }
+
+    @media (max-width: 768px) {
+      .top-bar { height: 48px; padding: 0 12px; }
+      .search-input { background: transparent; border: none; text-align: center; }
+      .sync-status { display: none; }
+
+      .workspace { padding: 0 10px 70px 10px; gap: 0; }
+
+      .inbox-panel { display: none; width: 100%; height: 100%; }
+      .inbox-panel.mobile-active { display: flex; }
+      .board-container.mobile-hidden { display: none; }
+
+      .cal-popup-layout { grid-template-columns: 1fr; }
+
+      .lists-wrapper { scroll-snap-type: x mandatory; gap: 12px; }
+      .list-column, .add-list-column { width: 80vw; max-width: 310px; scroll-snap-align: start; }
+
+      .bottom-dock {
+        bottom: 0;
+        left: 0;
+        right: 0;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        border-radius: 0;
+        background: #ffffff;
+        border-top: 1px solid #e4e4e7;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        padding: 6px 4px;
+        justify-content: space-around;
+      }
+
+      .dock-item { color: #52525b; padding: 8px 9px; border-radius: 10px; }
+      .dock-item span:not(.dock-ico) { display: none; }
+      .dock-item.active { background: #e0e7ff; color: #1d4ed8; }
+      .dock-divider { display: none; }
+    }
+  </style>
+
+<style>
+#auth-screen{overflow-y:auto;align-items:safe center}
+.nv-brand{text-align:center;display:grid;justify-items:center;gap:8px}
+.nv-brand h1{font-size:1.8rem;letter-spacing:-1px}
+.nv-brand p{font-size:.85rem;color:#ddd6fe;line-height:1.5}
+.nv-help{background:#7c3aed;color:white;border:0;border-radius:9px;padding:8px 12px;cursor:pointer;font-weight:700}
+#nv-tour{position:fixed;inset:0;z-index:1001;background:#09090bd9;display:none;align-items:center;justify-content:center;padding:16px}
+#nv-tour .nv-panel{width:min(100%,480px);max-height:90vh;overflow:auto;background:#18181c;border:1px solid #7c3aed;border-radius:22px;padding:24px;box-shadow:0 20px 80px #0008}
+#nv-tour h2{margin:12px 0;font-size:1.4rem}
+#nv-tour p{line-height:1.6;color:#ddd6fe}
+#nv-tour button{cursor:pointer}
+#nv-tour progress{width:100%;accent-color:#a855f7;margin:14px 0}
+.nv-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:18px}
+.nv-check{display:flex;align-items:center;gap:8px;font-size:.85rem;margin-top:16px}
+</style>
+</head>
+<body>
+
+  <!-- TELA DE LOGIN / CADASTRO (@ + SENHA) EXIBIDA DE PRIMEIRA -->
+  <div id="auth-screen">
+    <div class="auth-card"><div class="nv-brand"><svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="17" fill="#7c3aed"/><path d="M17 46V18L43 46V18" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="4" fill="#ddd6fe"/></svg><h1>Netovio</h1><p><strong>Organize o presente, planeje o futuro.</strong><br>Seu espaço para organizar tarefas, compromissos, finanças e projetos.</p></div>
+      <div class="auth-tabs">
+        <div class="auth-tab active" id="tab-login" onclick="switchAuth('login')">Entrar</div>
+        <div class="auth-tab" id="tab-register" onclick="switchAuth('register')">Criar Conta</div>
+      </div>
+
+      <form id="form-login" onsubmit="handleLogin(event)">
+        <h2 class="auth-title">Já tem uma conta?</h2>
+        <p class="auth-sub">Entre com seu @ e sua senha. Se ainda não tem conta, selecione Criar Conta.</p>
+        <div class="field-group" style="margin-top:12px;">
+          <label>Seu @</label>
+          <input type="text" id="login-handle" class="input-dark" required placeholder="@seunome">
+        </div>
+        <div class="field-group">
+          <label>Senha</label>
+          <input type="password" id="login-pass" class="input-dark" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; padding:10px;">Entrar</button>
+      </form>
+
+      <form id="form-register" style="display:none;" onsubmit="handleRegister(event)">
+        <h2 class="auth-title">Criar Conta</h2>
+        <p class="auth-sub">Escolha seu @ e uma senha para começar a organizar sua rotina.</p>
+        <div class="field-group" style="margin-top:12px;">
+          <label>Escolha seu @</label>
+          <input type="text" id="reg-handle" class="input-dark" required placeholder="@seunome">
+        </div>
+        <div class="field-group">
+          <label>Senha</label>
+          <input type="password" id="reg-pass" class="input-dark" required placeholder="Crie uma senha">
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; padding:10px;">Criar e Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR DE PESQUISA -->
+  <header class="top-bar">
+    <div class="search-wrapper">
+      <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="M21 21l-4.35-4.35"></path>
+      </svg>
+      <input type="text" id="search-input" class="search-input" placeholder="Pesquisar" oninput="filterCards(this.value)">
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="workspace">
+
+    <!-- CAIXA DE ENTRADA ROXA COM CANAIS WEB -->
+    <aside class="inbox-panel" id="inbox-panel">
+      <div class="inbox-header">
+        <div class="inbox-header-left">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <path d="M3 13h5l2 3h4l2-3h5"></path>
+          </svg>
+          <span>Caixa de entrada</span>
+        </div>
+        <span style="cursor:pointer; opacity:0.85;" title="Limpar caixa de entrada" onclick="clearInbox()">•••</span>
+      </div>
+
+      <div class="inbox-body" ondragover="allowDrop(event)" ondrop="dropToInbox(event)">
+        <div class="channels-grid">
+          <button class="channel-btn" onclick="openWebChannel('gmail')" title="Abrir gmail.com em janela app">
+            <span>✉️ Gmail</span>
+            <span class="channel-dot" id="dot-gmail"></span>
+          </button>
+          <button class="channel-btn" onclick="openWebChannel('whatsapp')" title="Abrir web.whatsapp.com em janela app">
+            <span>💬 WhatsApp</span>
+            <span class="channel-dot" id="dot-whatsapp"></span>
+          </button>
+          <button class="channel-btn" onclick="openWebChannel('instagram')" title="Abrir instagram.com em janela app">
+            <span>📸 Instagram</span>
+            <span class="channel-dot" id="dot-instagram"></span>
+          </button>
+          <button class="channel-btn" onclick="openWebChannel('facebook')" title="Abrir facebook.com em janela app">
+            <span>📘 Facebook</span>
+            <span class="channel-dot" id="dot-facebook"></span>
+          </button>
+        </div>
+
+        <input type="text" id="inbox-new-input" class="inbox-input" placeholder="+ Adicionar tarefa rápida..." onkeypress="handleInboxKey(event)">
+
+        <div id="inbox-cards-list" class="inbox-cards"></div>
+
+        <div id="inbox-empty" class="inbox-empty-state">
+          <h4>Consolide suas tarefas</h4>
+          <p>Abra o Gmail, WhatsApp, Instagram ou Facebook acima e jogue suas tarefas aqui rapidamente.</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- QUADRO PRINCIPAL -->
+    <section class="board-container" id="board-view">
+      <div class="board-header">
+        <div class="board-title" id="board-title" onclick="renameBoard()">Meu quadro do Netovio</div>
+
+        <div class="board-actions"><button type="button" class="nv-help" onclick="nvOpenTour()" title="Abrir tutorial">? Ajuda</button>
+          <span class="sync-status" id="sync-status">Firebase RTDB</span>
+          <div class="user-avatar" id="user-badge" title="Sair para a tela de login" onclick="handleLogout()">@usuario</div>
+
+          <button class="icon-btn" title="Filtrar com etiqueta" onclick="toggleLabelFilter()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M4 6h16M7 12h10M10 18h4"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lists-wrapper" id="lists-wrapper"></div>
+    </section>
+
+    <!-- INÍCIO -->
+    <section class="secondary-view" id="home-view">
+      <h3 style="font-size:1.15rem; font-weight:700; margin-bottom:6px;">🏠 Visão Geral</h3>
+      <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:18px;">Resumo dos seus cartões, listas e compromissos.</p>
+      <div id="home-stats" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:12px;"></div>
+    </section>
+
+  </main>
+
+  <!-- DOCK INFERIOR COM APPS -->
+  <nav class="bottom-dock"><button class="dock-item" type="button" onclick="nvOpenTour()" title="Tutorial"><span class="dock-ico">❔</span><span>Tutorial</span></button>
+    <button class="dock-item" id="nav-inbox" onclick="switchView('inbox')">
+      <span class="dock-ico">📥</span>
+      <span>Caixa de entrada</span>
+    </button>
+
+    <button class="dock-item" id="nav-calendar" onclick="openCalendarPopup()">
+      <span class="dock-ico">📅</span>
+      <span>Calendário</span>
+    </button>
+
+    <button class="dock-item active" id="nav-board" onclick="switchView('board')">
+      <span class="dock-ico">📋</span>
+      <span>Cartões</span>
+    </button>
+
+    <div class="dock-divider"></div>
+
+    <button class="dock-item" id="nav-home" onclick="switchView('home')">
+      <span class="dock-ico">🏠</span>
+      <span>Início</span>
+    </button>
+
+    <button class="dock-item" onclick="openModal('modal-calc')" title="Calculadora">
+      <span class="dock-ico">🧮</span>
+      <span>Calculadora</span>
+    </button>
+
+    <button class="dock-item" onclick="openModal('modal-finance')" title="Finanças">
+      <span class="dock-ico">💰</span>
+      <span>Finanças</span>
+    </button>
+
+    <button class="dock-item" onclick="openMkAgenda()" title="Mk Agenda">
+      <span class="dock-ico">🔗</span>
+      <span>Mk Agenda</span>
+    </button>
+  </nav>
+
+  <!-- POP-UP: CALENDÁRIO COM SALVAMENTO DE COMPROMISSOS -->
+  <div class="modal-backdrop" id="modal-calendar" onclick="closeModalOnBackdrop(event, 'modal-calendar')">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button class="btn-ghost" onclick="changeCalMonth(-1)">◀</button>
+          <span style="font-weight:800; font-size:1rem;" id="cal-month-title">📅 Calendário</span>
+          <button class="btn-ghost" onclick="changeCalMonth(1)">▶</button>
+        </div>
+        <button class="btn-ghost" onclick="closeModal('modal-calendar')">✕</button>
+      </div>
+
+      <div class="cal-popup-layout">
+        <div>
+          <div class="calendar-grid" id="calendar-grid"></div>
+        </div>
+
+        <div style="background:#111115; border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:14px; display:flex; flex-direction:column; gap:10px;">
+          <div style="font-size:0.84rem; font-weight:800; color:#60a5fa;">
+            📌 Dia: <span id="cal-selected-label"></span>
+          </div>
+
+          <input type="text" id="cal-event-title" class="input-dark" placeholder="O que você quer salvar neste dia?">
+          <div style="display:flex; gap:8px;">
+            <input type="time" id="cal-event-time" class="input-dark" value="09:00" style="width:120px;">
+            <button class="btn-primary" style="flex:1;" onclick="saveCalendarEvent()">+ Salvar no Calendário</button>
+          </div>
+
+          <div style="font-size:0.74rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-top:4px;">
+            Salvos nesta data
+          </div>
+          <div id="cal-day-items" style="display:flex; flex-direction:column; gap:6px; overflow-y:auto; max-height:240px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DETALHES DO CARTÃO (COM IMAGENS E VÍDEOS) -->
+  <div class="modal-backdrop" id="card-modal" onclick="closeModalOnBackdrop(event, 'card-modal')">
+    <div class="modal-box">
+      <div class="modal-header">
+        <input type="text" id="modal-card-title" class="modal-title-input" placeholder="Título do cartão">
+        <button class="btn-ghost" onclick="closeModal('card-modal')">✕</button>
+      </div>
+
+      <div class="modal-section">
+        <label>Etiqueta</label>
+        <div class="label-picker" id="modal-labels">
+          <div class="color-swatch" data-color="" style="background:#27272a;" onclick="selectModalColor('')"></div>
+          <div class="color-swatch" data-color="#eab308" style="background:#eab308;" onclick="selectModalColor('#eab308')"></div>
+          <div class="color-swatch" data-color="#22c55e" style="background:#22c55e;" onclick="selectModalColor('#22c55e')"></div>
+          <div class="color-swatch" data-color="#3b82f6" style="background:#3b82f6;" onclick="selectModalColor('#3b82f6')"></div>
+          <div class="color-swatch" data-color="#a855f7" style="background:#a855f7;" onclick="selectModalColor('#a855f7')"></div>
+          <div class="color-swatch" data-color="#ef4444" style="background:#ef4444;" onclick="selectModalColor('#ef4444')"></div>
+        </div>
+      </div>
+
+      <div class="modal-row">
+        <div class="modal-section" style="flex:1;">
+          <label>Lista</label>
+          <select id="modal-card-list" class="modal-select"></select>
+        </div>
+        <div class="modal-section" style="flex:1;">
+          <label>Data</label>
+          <input type="date" id="modal-card-date" class="modal-date">
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <label>Descrição</label>
+        <textarea id="modal-card-desc" class="modal-textarea" placeholder="Detalhes do cartão..."></textarea>
+      </div>
+
+      <div class="modal-section">
+        <label>Imagens e Vídeos do Cartão</label>
+        <input type="file" accept="image/*,video/*" multiple class="input-dark" onchange="handleCardMediaUpload(event)">
+        <div id="modal-media-list" class="media-gallery-edit"></div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);">
+        <button class="btn-danger" onclick="deleteCurrentCard()">Excluir</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-ghost" onclick="closeModal('card-modal')">Cancelar</button>
+          <button class="btn-primary" onclick="saveCardModal()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CALCULADORA -->
+  <div class="modal-backdrop" id="modal-calc" onclick="closeModalOnBackdrop(event, 'modal-calc')">
+    <div class="modal-box" style="max-width:320px;">
+      <div class="modal-header">
+        <span style="font-weight:800;">🧮 Calculadora</span>
+        <button class="btn-ghost" onclick="closeModal('modal-calc')">✕</button>
+      </div>
+      <input type="text" id="calc-display" class="input-dark" readonly value="0" style="text-align:right; font-size:1.4rem; font-weight:800;">
+      <div class="calc-grid">
+        <button class="calc-btn calc-clr" onclick="calcClear()">C</button>
+        <button class="calc-btn calc-op" onclick="calcAppend('/')">÷</button>
+        <button class="calc-btn calc-op" onclick="calcAppend('*')">×</button>
+        <button class="calc-btn calc-op" onclick="calcBack()">⌫</button>
+        <button class="calc-btn" onclick="calcAppend('7')">7</button>
+        <button class="calc-btn" onclick="calcAppend('8')">8</button>
+        <button class="calc-btn" onclick="calcAppend('9')">9</button>
+        <button class="calc-btn calc-op" onclick="calcAppend('-')">-</button>
+        <button class="calc-btn" onclick="calcAppend('4')">4</button>
+        <button class="calc-btn" onclick="calcAppend('5')">5</button>
+        <button class="calc-btn" onclick="calcAppend('6')">6</button>
+        <button class="calc-btn calc-op" onclick="calcAppend('+')">+</button>
+        <button class="calc-btn" onclick="calcAppend('1')">1</button>
+        <button class="calc-btn" onclick="calcAppend('2')">2</button>
+        <button class="calc-btn" onclick="calcAppend('3')">3</button>
+        <button class="calc-btn calc-eq" style="grid-row:span 2;" onclick="calcSolve()">=</button>
+        <button class="calc-btn" style="grid-column:span 2;" onclick="calcAppend('0')">0</button>
+        <button class="calc-btn" onclick="calcAppend('.')">.</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: FINANÇAS -->
+  <div class="modal-backdrop" id="modal-finance" onclick="closeModalOnBackdrop(event, 'modal-finance')">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-header">
+        <span style="font-weight:800;">💰 Finanças</span>
+        <button class="btn-ghost" onclick="closeModal('modal-finance')">✕</button>
+      </div>
+      <div class="fin-summary">
+        <div class="fin-box"><span>ENTRADAS</span><strong id="fin-in" style="color:#4ade80;">R$ 0,00</strong></div>
+        <div class="fin-box"><span>SAÍDAS</span><strong id="fin-out" style="color:#f87171;">R$ 0,00</strong></div>
+        <div class="fin-box"><span>SALDO</span><strong id="fin-bal" style="color:#60a5fa;">R$ 0,00</strong></div>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <input type="text" id="fin-desc" class="input-dark" style="flex:1; min-width:120px;" placeholder="Descrição">
+        <input type="number" id="fin-val" class="input-dark" style="width:95px;" placeholder="Valor">
+        <select id="fin-type" class="modal-select" style="width:105px;">
+          <option value="in">Entrada</option>
+          <option value="out">Saída</option>
+        </select>
+        <button class="btn-primary" onclick="addFinanceItem()">+</button>
+      </div>
+      <div id="fin-list" style="display:flex; flex-direction:column; gap:6px; max-height:190px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: MK AGENDA -->
+  <div class="modal-backdrop" id="modal-mk-agenda" onclick="closeModalOnBackdrop(event, 'modal-mk-agenda')">
+    <div class="modal-box wide">
+      <div class="modal-header">
+        <span style="font-weight:800;">🔗 Mk Agenda</span>
+        <button class="btn-ghost" onclick="closeMkAgenda()">✕</button>
+      </div>
+      <div style="flex:1; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.1);">
+        <iframe id="mk-agenda-frame" style="width:100%; height:100%; border:none;"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       FIREBASE REALTIME DATABASE (CONECTADO AO SEU PROJETO)
+       ===================================================================== */
+    const RTDB_BASE_URL = 'https://planningfree-541fa-default-rtdb.firebaseio.com';
+
+    function toDbKey(handle) {
+      return encodeURIComponent(normalizeHandle(handle).replace(/[.#$[\]]/g, '_'));
+    }
+
+    function setSyncStatus(text, isError = false) {
+      const el = document.getElementById('sync-status');
+      if (!el) return;
+      el.innerText = text;
+      el.style.color = isError ? '#fca5a5' : '#86efac';
+      el.style.borderColor = isError ? 'rgba(239,68,68,0.35)' : 'rgba(34,197,94,0.25)';
+      el.style.background = isError ? 'rgba(239,68,68,0.14)' : 'rgba(34,197,94,0.12)';
+    }
+
+    const firebaseDb = {
+      async getUserAccount(handle) {
+        const key = toDbKey(handle);
+        const res = await fetch(`${RTDB_BASE_URL}/accounts/${key}.json`);
+        if (!res.ok) throw new Error('Falha ao consultar conta no Firebase');
+        return await res.json();
+      },
+      async setUserAccount(handle, accountObj) {
+        const key = toDbKey(handle);
+        const res = await fetch(`${RTDB_BASE_URL}/accounts/${key}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(accountObj)
+        });
+        if (!res.ok) throw new Error('Falha ao salvar conta no Firebase');
+        return await res.json();
+      },
+      async loadUserData(handle) {
+        const key = toDbKey(handle);
+        const res = await fetch(`${RTDB_BASE_URL}/userData/${key}.json`);
+        if (!res.ok) throw new Error('Falha ao carregar dados do Firebase');
+        return await res.json();
+      },
+      async saveUserData(handle, data) {
+        const key = toDbKey(handle);
+        const res = await fetch(`${RTDB_BASE_URL}/userData/${key}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error('Falha ao salvar dados no Firebase');
+        return await res.json();
+      }
+    };
+
+    function createDefaultState() {
+      return {
+        boardTitle: 'Meu quadro do Netovio',
+        connectedChannels: { gmail: false, whatsapp: false, instagram: false, facebook: false },
+        inbox: [],
+        lists: [
+          { id: 'list-1', title: 'Hoje', theme: 'theme-amber', cards: [] },
+          { id: 'list-2', title: 'Esta semana', theme: 'theme-green', cards: [] },
+          { id: 'list-3', title: 'Mais tarde', theme: 'theme-olive', cards: [] }
+        ],
+        calendarEvents: [],
+        finance: []
+      };
+    }
+
+    function normalizeUserState(raw) {
+      const base = createDefaultState();
+      if (!raw) return base;
+      return {
+        ...base,
+        ...raw,
+        connectedChannels: { ...base.connectedChannels, ...(raw.connectedChannels || {}) },
+        inbox: Array.isArray(raw.inbox) ? raw.inbox.map(c => ({ ...c, media: Array.isArray(c.media) ? c.media : [] })) : [],
+        lists: Array.isArray(raw.lists) ? raw.lists.map(l => ({
+          ...l,
+          cards: Array.isArray(l.cards) ? l.cards.map(c => ({ ...c, media: Array.isArray(c.media) ? c.media : [] })) : []
+        })) : base.lists,
+        calendarEvents: Array.isArray(raw.calendarEvents) ? raw.calendarEvents : [],
+        finance: Array.isArray(raw.finance) ? raw.finance : []
+      };
+    }
+
+    let currentHandle = null;
+    let appData = createDefaultState();
+    let activeAddingListId = null;
+    let draggedItem = null;
+    let editingCardContext = null;
+    let draftCardMedia = [];
+    let selectedModalColor = '';
+    let searchQuery = '';
+    let onlyLabeledFilter = false;
+    let calcExpr = '0';
+
+    let calCursor = new Date();
+    let calSelectedDate = new Date().toISOString().split('T')[0];
+
+    /* ================= TELA DE LOGIN DE PRIMEIRA + FIREBASE ================= */
+    window.onload = () => {
+      currentHandle = null;
+      document.getElementById('auth-screen').style.display = 'flex';
+      setSyncStatus('Aguardando login');
+    };
+
+    async function enterWorkspaceAfterAuth(handle) {
+      currentHandle = normalizeHandle(handle);
+      document.getElementById('auth-screen').style.display = 'none';
+      document.getElementById('user-badge').innerText = currentHandle;
+      setSyncStatus('Sincronizando...');
+
+      try {
+        let remoteData = await firebaseDb.loadUserData(currentHandle);
+        if (!remoteData) {
+          remoteData = createDefaultState();
+          await firebaseDb.saveUserData(currentHandle, remoteData);
+        }
+        appData = normalizeUserState(remoteData);
+        renderAll();
+        setSyncStatus('Firebase ✓');
+      } catch (err) {
+        console.error(err);
+        appData = createDefaultState();
+        renderAll();
+        setSyncStatus('Erro Firebase', true);
+      }
+      if (!nvHidden()) nvOpenTour();
+    }
+
+    function normalizeHandle(raw) {
+      let clean = (raw || '').trim().toLowerCase();
+      if (!clean.startsWith('@')) clean = '@' + clean;
+      return clean;
+    }
+
+    function switchAuth(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-register').classList.toggle('active', !isLogin);
+      document.getElementById('form-login').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('form-register').style.display = isLogin ? 'none' : 'block';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const handle = normalizeHandle(document.getElementById('login-handle').value);
+      const pass = document.getElementById('login-pass').value;
+      setSyncStatus('Entrando...');
+
+      try {
+        const account = await firebaseDb.getUserAccount(handle);
+        if (!account || account.pass !== pass) {
+          alert('@ ou senha inválidos no banco.');
+          setSyncStatus('Aguardando login');
+          return;
+        }
+        await enterWorkspaceAfterAuth(handle);
+      } catch (err) {
+        alert('Erro ao conectar ao Firebase Realtime Database.');
+        setSyncStatus('Erro Firebase', true);
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const handle = normalizeHandle(document.getElementById('reg-handle').value);
+      const pass = document.getElementById('reg-pass').value;
+      setSyncStatus('Criando conta...');
+
+      try {
+        const existing = await firebaseDb.getUserAccount(handle);
+        if (existing) {
+          alert('Esse @ já existe no banco.');
+          setSyncStatus('Aguardando login');
+          return;
+        }
+        await firebaseDb.setUserAccount(handle, {
+          handle,
+          pass,
+          createdAt: new Date().toISOString()
+        });
+        const initialState = createDefaultState();
+        await firebaseDb.saveUserData(handle, initialState);
+        await enterWorkspaceAfterAuth(handle);
+      } catch (err) {
+        alert('Erro ao cadastrar no Firebase Realtime Database.');
+        setSyncStatus('Erro Firebase', true);
+      }
+    }
+
+    function handleLogout() {
+      currentHandle = null;
+      appData = createDefaultState();
+      document.getElementById('login-handle').value = '';
+      document.getElementById('login-pass').value = '';
+      document.getElementById('auth-screen').style.display = 'flex';
+      setSyncStatus('Aguardando login');
+    }
+
+    async function saveData() {
+      if (!currentHandle) return;
+      setSyncStatus('Salvando...');
+      try {
+        await firebaseDb.saveUserData(currentHandle, appData);
+        setSyncStatus('Salvo ✓');
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('Erro ao salvar', true);
+      }
+    }
+
+    function renderAll() {
+      document.getElementById('board-title').innerText = appData.boardTitle;
+      document.getElementById('user-badge').innerText = currentHandle || '@usuario';
+      updateChannelDots();
+      renderInbox();
+      renderLists();
+      renderCalendarPopup();
+      renderHomeStats();
+      renderFinance();
+    }
+
+    /* ================= CANAIS WEB NA CAIXA DE ENTRADA ================= */
+    const CHANNEL_URLS = {
+      gmail: 'https://mail.google.com/mail/u/0/#inbox',
+      whatsapp: 'https://web.whatsapp.com/',
+      instagram: 'https://www.instagram.com/',
+      facebook: 'https://www.facebook.com/'
+    };
+
+    async function openWebChannel(channel) {
+      if (!appData.connectedChannels) appData.connectedChannels = {};
+      appData.connectedChannels[channel] = true;
+      updateChannelDots();
+      await saveData();
+
+      const url = CHANNEL_URLS[channel];
+      const w = Math.min(1100, window.screen.width - 80);
+      const h = Math.min(760, window.screen.height - 80);
+      const left = Math.round((window.screen.width - w) / 2);
+      const top = Math.round((window.screen.height - h) / 2);
+
+      window.open(url, `planningfree_${channel}`, `width=${w},height=${h},left=${left},top=${top},noopener,noreferrer`);
+    }
+
+    function updateChannelDots() {
+      const ch = appData.connectedChannels || {};
+      ['gmail', 'whatsapp', 'instagram', 'facebook'].forEach(name => {
+        const dot = document.getElementById(`dot-${name}`);
+        if (dot) dot.classList.toggle('online', !!ch[name]);
+      });
+    }
+
+    /* ================= CAIXA DE ENTRADA ================= */
+    async function handleInboxKey(e) {
+      if (e.key === 'Enter') {
+        const input = document.getElementById('inbox-new-input');
+        const text = input.value.trim();
+        if (!text) return;
+        appData.inbox.unshift({
+          id: 'card-' + Date.now(),
+          title: text,
+          desc: '',
+          color: '',
+          date: '',
+          media: []
+        });
+        input.value = '';
+        renderInbox();
+        renderHomeStats();
+        await saveData();
+      }
+    }
+
+    function renderInbox() {
+      const container = document.getElementById('inbox-cards-list');
+      const empty = document.getElementById('inbox-empty');
+      empty.style.display = appData.inbox.length === 0 ? 'block' : 'none';
+      const filtered = appData.inbox.filter(c => matchesFilter(c));
+      container.innerHTML = filtered.map(c => createCardHTML(c, 'inbox', '')).join('');
+    }
+
+    async function clearInbox() {
+      if (!appData.inbox.length) return;
+      if (confirm('Limpar todos os itens da Caixa de entrada?')) {
+        appData.inbox = [];
+        renderInbox();
+        await saveData();
+      }
+    }
+
+    /* ================= LISTAS & CARTÕES ================= */
+    function renderLists() {
+      const wrapper = document.getElementById('lists-wrapper');
+      let html = '';
+
+      appData.lists.forEach(list => {
+        const filteredCards = list.cards.filter(c => matchesFilter(c));
+        const cardsHTML = filteredCards.map(c => createCardHTML(c, 'list', list.id)).join('');
+
+        const addArea = activeAddingListId === list.id
+          ? `<div class="add-card-form">
+               <textarea id="textarea-${list.id}" class="add-card-textarea" rows="2" placeholder="Título do cartão..." onkeydown="handleNewCardKey(event, '${list.id}')"></textarea>
+               <div style="display:flex; gap:8px; align-items:center;">
+                 <button class="btn-primary" onclick="confirmAddCard('${list.id}')">Adicionar cartão</button>
+                 <button class="btn-ghost" onclick="cancelAddCard()">✕</button>
+               </div>
+             </div>`
+          : `<div class="add-card-trigger" onclick="startAddCard('${list.id}')">
+               <span>+ Adicionar um cartão</span>
+               <span>❐</span>
+             </div>`;
+
+        html += `
+          <div class="list-column ${list.theme}" ondragover="allowDrop(event)" ondrop="dropToList(event, '${list.id}')">
+            <div class="list-header">
+              <span style="cursor:pointer;" onclick="renameList('${list.id}')">${escapeHTML(list.title)}</span>
+              <div class="list-header-right">
+                <span>${list.cards.length}</span>
+                <span style="cursor:pointer;" title="Excluir lista" onclick="deleteList('${list.id}')">•••</span>
+              </div>
+            </div>
+            <div class="list-cards">${cardsHTML}</div>
+            ${addArea}
+          </div>
+        `;
+      });
+
+      html += `<div class="add-list-column" onclick="addNewList()">+ Adicionar outra lista</div>`;
+      wrapper.innerHTML = html;
+
+      if (activeAddingListId) {
+        const ta = document.getElementById(`textarea-${activeAddingListId}`);
+        if (ta) ta.focus();
+      }
+    }
+
+    function createCardHTML(card, sourceType, listId) {
+      const labelHTML = card.color
+        ? `<div class="card-labels"><div class="card-label-pill" style="background:${card.color};"></div></div>`
+        : '';
+
+      let mediaHTML = '';
+      if (card.media && card.media.length > 0) {
+        const first = card.media[0];
+        if (first.type === 'video') {
+          mediaHTML = `<div class="card-media-preview"><video src="${first.src}" muted playsinline></video></div>`;
+        } else {
+          mediaHTML = `<div class="card-media-preview"><img src="${first.src}" alt="Mídia"></div>`;
+        }
+      }
+
+      const badges = [];
+      if (card.date) badges.push(`<span class="card-badge">🕒 ${card.date.split('-').reverse().slice(0,2).join('/')}</span>`);
+      if (card.desc) badges.push(`<span class="card-badge">≡</span>`);
+      if (card.media && card.media.length > 0) badges.push(`<span class="card-badge">🎬/🖼️ ${card.media.length}</span>`);
+
+      const metaHTML = badges.length ? `<div class="card-meta">${badges.join('')}</div>` : '';
+
+      return `
+        <div class="card-item"
+             draggable="true"
+             ondragstart="dragStart(event, '${card.id}', '${sourceType}', '${listId}')"
+             ondragend="dragEnd(event)"
+             onclick="openCardModal('${card.id}', '${sourceType}', '${listId}')">
+          ${labelHTML}
+          <div style="word-break:break-word; line-height:1.4;">${escapeHTML(card.title)}</div>
+          ${mediaHTML}
+          ${metaHTML}
+        </div>
+      `;
+    }
+
+    function startAddCard(listId) { activeAddingListId = listId; renderLists(); }
+    function cancelAddCard() { activeAddingListId = null; renderLists(); }
+    function handleNewCardKey(e, listId) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); confirmAddCard(listId); }
+      else if (e.key === 'Escape') cancelAddCard();
+    }
+
+    async function confirmAddCard(listId) {
+      const ta = document.getElementById(`textarea-${listId}`);
+      if (!ta) return;
+      const title = ta.value.trim();
+      if (!title) { cancelAddCard(); return; }
+      const list = appData.lists.find(l => l.id === listId);
+      if (list) {
+        list.cards.push({ id: 'card-' + Date.now(), title, desc: '', color: '', date: '', media: [] });
+      }
+      renderLists();
+      renderCalendarPopup();
+      renderHomeStats();
+      await saveData();
+    }
+
+    async function addNewList() {
+      const title = prompt('Nome da nova lista:');
+      if (!title || !title.trim()) return;
+      const themes = ['theme-dark', 'theme-amber', 'theme-green', 'theme-olive'];
+      appData.lists.push({
+        id: 'list-' + Date.now(),
+        title: title.trim(),
+        theme: themes[appData.lists.length % themes.length],
+        cards: []
+      });
+      renderLists();
+      renderHomeStats();
+      await saveData();
+    }
+
+    async function renameList(listId) {
+      const list = appData.lists.find(l => l.id === listId);
+      if (!list) return;
+      const name = prompt('Novo nome da lista:', list.title);
+      if (name && name.trim()) {
+        list.title = name.trim();
+        renderLists();
+        await saveData();
+      }
+    }
+
+    async function deleteList(listId) {
+      if (appData.lists.length <= 1) return alert('Mantenha ao menos uma lista.');
+      if (confirm('Excluir esta lista?')) {
+        appData.lists = appData.lists.filter(l => l.id !== listId);
+        renderAll();
+        await saveData();
+      }
+    }
+
+    async function renameBoard() {
+      const name = prompt('Nome do quadro:', appData.boardTitle);
+      if (name && name.trim()) {
+        appData.boardTitle = name.trim();
+        document.getElementById('board-title').innerText = appData.boardTitle;
+        await saveData();
+      }
+    }
+
+    /* ================= DRAG & DROP ================= */
+    function dragStart(e, cardId, sourceType, sourceListId) {
+      draggedItem = { cardId, sourceType, sourceListId };
+      e.target.classList.add('dragging');
+    }
+    function dragEnd(e) { e.target.classList.remove('dragging'); draggedItem = null; }
+    function allowDrop(e) { e.preventDefault(); }
+
+    function extractDraggedCard() {
+      if (!draggedItem) return null;
+      if (draggedItem.sourceType === 'inbox') {
+        const idx = appData.inbox.findIndex(c => c.id === draggedItem.cardId);
+        return idx > -1 ? appData.inbox.splice(idx, 1)[0] : null;
+      }
+      const list = appData.lists.find(l => l.id === draggedItem.sourceListId);
+      if (!list) return null;
+      const idx = list.cards.findIndex(c => c.id === draggedItem.cardId);
+      return idx > -1 ? list.cards.splice(idx, 1)[0] : null;
+    }
+
+    async function dropToList(e, targetListId) {
+      e.preventDefault();
+      const card = extractDraggedCard();
+      if (!card) return;
+      const target = appData.lists.find(l => l.id === targetListId);
+      if (target) {
+        target.cards.push(card);
+        renderAll();
+        await saveData();
+      }
+    }
+
+    async function dropToInbox(e) {
+      e.preventDefault();
+      const card = extractDraggedCard();
+      if (!card) return;
+      appData.inbox.unshift(card);
+      renderAll();
+      await saveData();
+    }
+
+    /* ================= POP-UP CALENDÁRIO & COMPROMISSOS ================= */
+    function openCalendarPopup() {
+      renderCalendarPopup();
+      openModal('modal-calendar');
+    }
+
+    function changeCalMonth(delta) {
+      calCursor.setMonth(calCursor.getMonth() + delta);
+      renderCalendarPopup();
+    }
+
+    function selectCalDate(dateStr) {
+      calSelectedDate = dateStr;
+      renderCalendarPopup();
+    }
+
+    async function saveCalendarEvent() {
+      const titleInput = document.getElementById('cal-event-title');
+      const timeInput = document.getElementById('cal-event-time');
+      const title = titleInput.value.trim();
+      if (!title) return alert('Digite o que deseja salvar no calendário.');
+
+      if (!appData.calendarEvents) appData.calendarEvents = [];
+      appData.calendarEvents.push({
+        id: 'ev-' + Date.now(),
+        date: calSelectedDate,
+        time: timeInput.value || '09:00',
+        title
+      });
+
+      titleInput.value = '';
+      renderCalendarPopup();
+      renderHomeStats();
+      await saveData();
+    }
+
+    async function deleteCalendarEvent(evId) {
+      appData.calendarEvents = (appData.calendarEvents || []).filter(e => e.id !== evId);
+      renderCalendarPopup();
+      renderHomeStats();
+      await saveData();
+    }
+
+    function renderCalendarPopup() {
+      const grid = document.getElementById('calendar-grid');
+      const titleEl = document.getElementById('cal-month-title');
+      const selectedLabel = document.getElementById('cal-selected-label');
+      const dayListEl = document.getElementById('cal-day-items');
+      if (!grid) return;
+
+      const year = calCursor.getFullYear();
+      const month = calCursor.getMonth();
+      titleEl.innerText = '📅 ' + calCursor.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' }).toUpperCase();
+      selectedLabel.innerText = calSelectedDate.split('-').reverse().join('/');
+
+      const allCards = [...appData.inbox, ...appData.lists.flatMap(l => l.cards)];
+      const events = appData.calendarEvents || [];
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const totalDays = new Date(year, month + 1, 0).getDate();
+
+      let html = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(d => `<div class="cal-day-header">${d}</div>`).join('');
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-cell" style="opacity:0.2; cursor:default;"></div>`;
+
+      for (let d = 1; d <= totalDays; d++) {
+        const ds = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const dayEvs = events.filter(e => e.date === ds);
+        const dayCards = allCards.filter(c => c.date === ds);
+        const dots = [
+          ...dayEvs.map(() => `<span class="cal-dot"></span>`),
+          ...dayCards.map(() => `<span class="cal-dot card-dot"></span>`)
+        ].join('');
+
+        html += `
+          <div class="cal-cell ${ds === calSelectedDate ? 'selected' : ''}" onclick="selectCalDate('${ds}')">
+            <span class="cal-cell-num">${d}</span>
+            <div class="cal-dot-row">${dots}</div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+
+      const selEvs = events.filter(e => e.date === calSelectedDate);
+      const selCards = allCards.filter(c => c.date === calSelectedDate);
+
+      if (selEvs.length === 0 && selCards.length === 0) {
+        dayListEl.innerHTML = `<span style="font-size:0.78rem; color:var(--text-muted);">Nada salvo para este dia.</span>`;
+      } else {
+        dayListEl.innerHTML = [
+          ...selEvs.map(ev => `
+            <div style="background:#18181d; padding:8px 10px; border-radius:8px; border-left:3px solid #3b82f6; display:flex; justify-content:space-between; align-items:center; font-size:0.8rem;">
+              <span><strong>${ev.time}</strong> — ${escapeHTML(ev.title)}</span>
+              <button class="btn-ghost" style="color:#f87171; padding:0 4px;" onclick="deleteCalendarEvent('${ev.id}')">✕</button>
+            </div>
+          `),
+          ...selCards.map(c => `
+            <div style="background:#18181d; padding:8px 10px; border-radius:8px; border-left:3px solid #eab308; font-size:0.8rem;">
+              <span>📋 Cartão: ${escapeHTML(c.title)}</span>
+            </div>
+          `)
+        ].join('');
+      }
+    }
+
+    /* ================= MODAL CARTÃO + MÍDIA ================= */
+    function openCardModal(cardId, sourceType, sourceListId) {
+      let card = null;
+      if (sourceType === 'inbox') card = appData.inbox.find(c => c.id === cardId);
+      else {
+        const list = appData.lists.find(l => l.id === sourceListId);
+        if (list) card = list.cards.find(c => c.id === cardId);
+      }
+      if (!card) return;
+
+      editingCardContext = { cardId, sourceType, sourceListId };
+      document.getElementById('modal-card-title').value = card.title;
+      document.getElementById('modal-card-desc').value = card.desc || '';
+      document.getElementById('modal-card-date').value = card.date || '';
+      draftCardMedia = Array.isArray(card.media) ? [...card.media] : [];
+      selectModalColor(card.color || '');
+      renderDraftMedia();
+
+      const sel = document.getElementById('modal-card-list');
+      sel.innerHTML = `<option value="inbox" ${sourceType === 'inbox' ? 'selected' : ''}>Caixa de entrada</option>` +
+        appData.lists.map(l => `<option value="${l.id}" ${sourceListId === l.id ? 'selected' : ''}>${escapeHTML(l.title)}</option>`).join('');
+
+      openModal('card-modal');
+    }
+
+    function handleCardMediaUpload(e) {
+      const files = Array.from(e.target.files || []);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          draftCardMedia.push({
+            id: 'm-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+            type: file.type.startsWith('video/') ? 'video' : 'image',
+            src: ev.target.result
+          });
+          renderDraftMedia();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function removeDraftMedia(mediaId) {
+      draftCardMedia = draftCardMedia.filter(m => m.id !== mediaId);
+      renderDraftMedia();
+    }
+
+    function renderDraftMedia() {
+      const box = document.getElementById('modal-media-list');
+      if (!box) return;
+      box.innerHTML = draftCardMedia.map(m => `
+        <div class="media-thumb-box">
+          <button type="button" class="media-remove-btn" onclick="removeDraftMedia('${m.id}')">✕</button>
+          ${m.type === 'video' ? `<video src="${m.src}" controls></video>` : `<img src="${m.src}" alt="Anexo">`}
+        </div>
+      `).join('');
+    }
+
+    function selectModalColor(color) {
+      selectedModalColor = color;
+      document.querySelectorAll('.color-swatch').forEach(el => {
+        el.classList.toggle('selected', el.dataset.color === color);
+      });
+    }
+
+    async function saveCardModal() {
+      if (!editingCardContext) return;
+      const { cardId, sourceType, sourceListId } = editingCardContext;
+
+      let card = null;
+      if (sourceType === 'inbox') {
+        const idx = appData.inbox.findIndex(c => c.id === cardId);
+        if (idx > -1) card = appData.inbox.splice(idx, 1)[0];
+      } else {
+        const list = appData.lists.find(l => l.id === sourceListId);
+        if (list) {
+          const idx = list.cards.findIndex(c => c.id === cardId);
+          if (idx > -1) card = list.cards.splice(idx, 1)[0];
+        }
+      }
+      if (!card) return;
+
+      card.title = document.getElementById('modal-card-title').value.trim() || card.title;
+      card.desc = document.getElementById('modal-card-desc').value.trim();
+      card.date = document.getElementById('modal-card-date').value;
+      card.color = selectedModalColor;
+      card.media = draftCardMedia;
+
+      const dest = document.getElementById('modal-card-list').value;
+      if (dest === 'inbox') appData.inbox.unshift(card);
+      else {
+        const target = appData.lists.find(l => l.id === dest);
+        if (target) target.cards.push(card);
+      }
+
+      closeModal('card-modal');
+      renderAll();
+      await saveData();
+    }
+
+    async function deleteCurrentCard() {
+      if (!editingCardContext) return;
+      const { cardId, sourceType, sourceListId } = editingCardContext;
+      if (sourceType === 'inbox') appData.inbox = appData.inbox.filter(c => c.id !== cardId);
+      else {
+        const list = appData.lists.find(l => l.id === sourceListId);
+        if (list) list.cards = list.cards.filter(c => c.id !== cardId);
+      }
+      closeModal('card-modal');
+      renderAll();
+      await saveData();
+    }
+
+    /* ================= MODAIS & NAVEGAÇÃO ================= */
+    const MK_AGENDA_APP_HTML = "\u003c!DOCTYPE html>\n\u003chtml lang=\"pt-BR\">\n\u003chead>\n    \u003cmeta charset=\"UTF-8\" />\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\" />\n    \u003ctitle>MKBAgenda | Premium\u003c/title>\n    \n    \u003clink href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap\" rel=\"stylesheet\">\n    \u003cscript src=\"https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js\">\u003c/script>\n    \u003cscript src=\"https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js\">\u003c/script>\n\n    \u003cstyle>\n        /* MODO ESCURO (PADRAO) */\n        :root { \n            --pink: #ff40b5; \n            --bg: #050505; \n            --card: #111111; \n            --text: #ffffff; \n            --subtext: #aaaaaa;\n            --border: rgba(255,255,255,0.12); \n            --input-bg: #000000;\n            --green: #2ecc71; \n            --blue: #3498db; \n            --red: #e74c3c; \n            --modal-view-bg: #262324;\n            --item-bg: rgba(255,255,255,0.05);\n        }\n\n        /* DETECCAO AUTOMATICA DE TEMA CLARO */\n        @media (prefers-color-scheme: light) {\n            :root {\n                --bg: #f4f5f7;\n                --card: #ffffff;\n                --text: #1a1a1a;\n                --subtext: #555555;\n                --border: rgba(0,0,0,0.12);\n                --input-bg: #f0f0f0;\n                --modal-view-bg: #ffffff;\n                --item-bg: rgba(0,0,0,0.04);\n            }\n        }\n\n        * { box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }\n        body { margin: 0; background: var(--bg); color: var(--text); padding: 10px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; transition: background 0.3s, color 0.3s; }\n        \n        #empresaTitle { color: var(--blue); font-size: 28px; font-weight: 800; margin: 20px 0; text-align: center; width: 100%; }\n\n        .client-wrapper { display: flex; flex-direction: column; gap: 30px; width: 100%; max-width: 1100px; margin-top: 20px; }\n\n        @media (min-width: 850px) {\n            .client-wrapper { flex-direction: row; align-items: flex-start; justify-content: center; }\n            #clientProfileBox { flex: 1; max-width: 400px; position: sticky; top: 20px; }\n            #mainAgenda { flex: 1; max-width: 600px; }\n        }\n\n        #displayPhoto { width: 100%; aspect-ratio: 1/1; border-radius: 30px; object-fit: cover; border: 1px solid var(--border); background: var(--item-bg); }\n        #displayBio { margin-top: 15px; font-size: 20px; font-weight: 700; text-align: center; }\n\n        .card-inner { background: var(--card); padding: 30px; border-radius: 24px; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.15); width: 100%; transition: background 0.3s; }\n\n        #photoEditor { display: none; position: relative; width: 300px; height: 300px; overflow: hidden; border-radius: 20px; background: #000; margin: 0 auto 15px; border: 2px solid var(--pink); cursor: move; pointer-events: none; }\n        #photoEditor.active { pointer-events: auto; }\n        #imageToCrop { position: absolute; top: 50%; left: 50%; transform-origin: center; pointer-events: none; }\n        .editor-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }\n\n        .hours-grid { display: grid; grid-template-columns: 1fr; gap: 10px; max-height: 450px; overflow-y: auto; padding-right: 5px; }\n        .h-pill { background: var(--item-bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--text); }\n        .h-pill.active { border: 2px solid var(--pink); }\n        .h-pill.booked { border: 2px solid var(--green); background: rgba(46, 204, 113, 0.15); }\n        .h-pill.past-hour { opacity: 0.4; background: #222; border-color: #444; color: #888; }\n        .h-pill.past-hour.client-disabled { pointer-events: none; }\n\n        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 15px 0; }\n        .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: var(--item-bg); border-radius: 10px; cursor: pointer; user-select: none; color: var(--text); }\n        .day.selected { background: var(--pink) !important; color: #fff; }\n        .day.has-hours { border: 2px solid var(--pink); color: var(--pink); font-weight: bold; }\n        .day.disabled { opacity: 0.2; pointer-events: none; background: transparent; }\n        .day.past-day { background: #333333 !important; color: #777777 !important; border-color: #444444 !important; }\n        .day.past-day.client-disabled { pointer-events: none; opacity: 0.4; }\n\n        input, textarea, select { width: 100%; padding: 16px; margin-top: 12px; background: var(--input-bg); color: var(--text); border-radius: 14px; border: 1px solid var(--border); font-size: 16px; }\n        .btn-main { width: 100%; padding: 18px; border-radius: 16px; border:none; font-weight: 700; cursor: pointer; margin-top: 12px; font-size: 16px; }\n        .btn-pink { background: var(--pink); color: #fff; }\n        .btn-green { background: var(--green); color: #000; }\n        .btn-red { background: var(--red); color: #fff; padding: 8px 15px; border-radius: 8px; font-size: 12px; border: none; cursor: pointer; }\n        .btn-sec { background: var(--item-bg); color: var(--text); padding: 10px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer; }\n\n        .hidden { display: none !important; }\n        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); z-index: 10000; display: flex; justify-content: center; align-items: center; padding: 20px; }\n        .modal-content { background: var(--card); padding: 30px; border-radius: 28px; border: 2px solid var(--pink); width: 100%; max-width: 480px; }\n        .btn-edit-hour { background: transparent; border: none; color: var(--subtext); cursor: pointer; font-size: 16px; padding: 5px; margin-left: 10px; }\n        .btn-edit-hour:hover { color: var(--pink); }\n\n        .mgmt-tabs { display: flex; gap: 10px; margin-bottom: 15px; }\n        .mgmt-tab { flex: 1; padding: 10px; background: var(--item-bg); border: 1px solid var(--border); border-radius: 10px; color: var(--text); cursor: pointer; font-weight: bold; text-align: center; font-size: 14px; }\n        .mgmt-tab.active { background: var(--pink); border-color: var(--pink); color: #fff; }\n        .auto-box { background: var(--item-bg); border: 1px solid var(--border); padding: 15px; border-radius: 14px; margin-bottom: 15px; }\n        .time-range-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }\n        .time-range-row input { margin-top: 0; text-align: center; }\n        .exception-pill { display: inline-flex; align-items: center; background: rgba(231, 76, 60, 0.2); border: 1px solid var(--red); color: var(--text); padding: 5px 10px; border-radius: 8px; font-size: 12px; gap: 5px; margin: 5px 5px 0 0; }\n        .exception-pill span { cursor: pointer; color: var(--red); font-weight: bold; }\n\n        .modal-clients-view { background: var(--modal-view-bg); border-radius: 24px; padding: 20px; width: 100%; max-width: 950px; color: var(--pink); box-shadow: 0 0 20px rgba(0,0,0,0.5); max-height: 90vh; display: flex; flex-direction: column; overflow: hidden; }\n        .clients-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }\n        .btn-voltar-img { color: var(--pink); background: none; border: none; font-size: 20px; font-weight: 800; cursor: pointer; text-transform: uppercase; }\n        \n        .month-header-title { display: flex; align-items: center; justify-content: center; gap: 15px; width: 100%; }\n        .month-header-title span.active-month { color: var(--pink); font-size: 28px; font-weight: 900; text-transform: uppercase; text-align: center; min-width: 140px; }\n        .month-header-title span.side-month { color: var(--pink); opacity: 0.6; font-size: 18px; font-weight: 700; cursor: pointer; text-transform: uppercase; flex: 1; text-align: center; }\n\n        .week-columns { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; border-top: 2px solid var(--pink); border-bottom: 2px solid var(--pink); margin-top: 10px; flex: 1; overflow-x: auto; min-height: 350px; }\n        .week-col { border-right: 2px solid var(--pink); padding: 5px; display: flex; flex-direction: column; align-items: center; overflow-y: auto; max-height: 60vh; }\n        .week-col:last-child { border-right: none; }\n        .week-col-header { color: var(--pink); font-size: 12px; font-weight: 800; text-transform: uppercase; margin-bottom: 10px; text-align: center; position: sticky; top: 0; background: var(--modal-view-bg); width: 100%; padding: 4px 0; }\n        .client-entry { background: var(--item-bg); border: 1px solid var(--border); color: var(--text); padding: 8px; border-radius: 8px; margin-bottom: 8px; width: 100%; font-size: 11px; text-align: center; word-break: break-word; }\n\n        @media (max-width: 600px) {\n            .month-header-title span.active-month { font-size: 20px; min-width: 100px; }\n            .month-header-title span.side-month { font-size: 13px; }\n            .week-columns { grid-template-columns: repeat(7, minmax(80px, 1fr)); }\n        }\n    \u003c/style>\n\u003c/head>\n\u003cbody>\n\n\u003ch2 id=\"empresaTitle\">MKBAgenda\u003c/h2>\n\n\u003cdiv class=\"client-wrapper\">\n    \u003cdiv id=\"clientProfileBox\" class=\"hidden\">\n        \u003cimg id=\"displayPhoto\" src=\"\" alt=\"Foto de perfil\">\n        \u003cdiv id=\"displayBio\" data-i18n=\"loading\">Carregando...\u003c/div>\n    \u003c/div>\n\n    \u003cdiv id=\"mainAgenda\">\n        \u003cdiv id=\"profLogin\" class=\"card-inner hidden\">\n            \u003ch3 style=\"text-align:center\" data-i18n=\"adminLogin\">Login de Administrador\u003c/h3>\n            \u003cinput type=\"email\" id=\"email\" placeholder=\"Email\">\n            \u003cinput type=\"password\" id=\"pass\" placeholder=\"Senha\" data-i18n-ph=\"password\">\n            \u003cbutton class=\"btn-main btn-pink\" onclick=\"login()\" data-i18n=\"login\">Entrar\u003c/button>\n            \u003cp style=\"text-align:center; font-size:14px; margin-top:15px; color:var(--subtext);\">\n                \u003cspan data-i18n=\"noAccount\">Nao tem conta?\u003c/span>\n                \u003ca href=\"javascript:void(0)\" onclick=\"showScreen('profRegister')\" style=\"color:var(--pink)\" data-i18n=\"createAccount\">Criar Conta\u003c/a>\n            \u003c/p>\n        \u003c/div>\n\n        \u003cdiv id=\"profRegister\" class=\"card-inner hidden\">\n            \u003ch3 style=\"text-align:center\" data-i18n=\"createAccount\">Criar Conta\u003c/h3>\n            \u003cinput type=\"email\" id=\"regEmail\" placeholder=\"Novo Email\" data-i18n-ph=\"newEmail\">\n            \u003cinput type=\"password\" id=\"regPass\" placeholder=\"Nova Senha\" data-i18n-ph=\"newPassword\">\n            \u003cbutton class=\"btn-main btn-green\" onclick=\"createAndSaveAccount()\" data-i18n=\"createAndSave\">CRIAR E SALVAR\u003c/button>\n            \u003cbutton class=\"btn-sec\" onclick=\"showScreen('profLogin')\" style=\"width:100%; margin-top:10px;\" data-i18n=\"backToLogin\">Voltar para Login\u003c/button>\n        \u003c/div>\n\n        \u003cdiv id=\"admSection\" class=\"hidden card-inner\">\n            \u003cdiv style=\"display:flex; justify-content:space-between; margin-bottom: 20px;\">\n                \u003cbutton class=\"btn-sec\" onclick=\"logout()\" data-i18n=\"logout\">Sair\u003c/button>\n                \u003cb id=\"tokenDisplay\" style=\"color:var(--pink)\">\u003c/b>\n            \u003c/div>\n            \u003cdiv style=\"text-align:center;\">\n                \u003cdiv id=\"photoEditor\">\n                    \u003cimg id=\"imageToCrop\" src=\"\" alt=\"Editar foto\">\n                \u003c/div>\n                \u003cdiv id=\"editorTools\" class=\"hidden\">\n                    \u003cdiv class=\"editor-controls\">\n                        \u003cbutton class=\"btn-sec\" onclick=\"adjustZoom(0.1)\">Zoom +\u003c/button>\n                        \u003cbutton class=\"btn-sec\" onclick=\"adjustZoom(-0.1)\">Zoom -\u003c/button>\n                        \u003cbutton class=\"btn-main btn-pink\" onclick=\"confirmCrop()\" style=\"width:auto; margin:0; padding:10px 20px;\" data-i18n=\"confirmPhoto\">CONFIRMAR FOTO\u003c/button>\n                    \u003c/div>\n                \u003c/div>\n                \u003cimg id=\"imgPreview\" src=\"https://via.placeholder.com/150\" alt=\"Preview\" style=\"width:120px; height:120px; border-radius:50%; border:3px solid var(--pink); cursor:pointer; margin-bottom: 10px;\" onclick=\"document.getElementById('fileInput').click()\">\n                \u003cinput type=\"file\" id=\"fileInput\" accept=\"image/*\" class=\"hidden\" onchange=\"initPhotoEditor(this)\">\n            \u003c/div>\n            \u003cinput type=\"text\" id=\"companyNameInput\" placeholder=\"Nome da Empresa\" data-i18n-ph=\"businessName\">\n            \u003cinput type=\"number\" id=\"myPhone\" placeholder=\"WhatsApp (5521...)\">\n            \u003cselect id=\"timezoneSelect\">\n                \u003coption value=\"America/Sao_Paulo\">Fuso Hor\u00e1rio: Bras\u00edlia (GMT-3)\u003c/option>\n                \u003coption value=\"America/Manaus\">Fuso Hor\u00e1rio: Manaus (GMT-4)\u003c/option>\n                \u003coption value=\"America/Noronha\">Fuso Hor\u00e1rio: F. de Noronha (GMT-2)\u003c/option>\n                \u003coption value=\"UTC\">Fuso Hor\u00e1rio: UTC\u003c/option>\n            \u003c/select>\n            \u003ctextarea id=\"bioInput\" placeholder=\"Descricao da Bio...\" data-i18n-ph=\"bioPlaceholder\">\u003c/textarea>\n            \u003ch4 style=\"margin: 20px 0 10px;\" data-i18n=\"services\">Servicos\u003c/h4>\n            \u003cdiv id=\"servicesList\">\u003c/div>\n            \u003cdiv style=\"display:flex; gap:10px; margin-top:10px;\">\n                \u003cinput type=\"text\" id=\"newServiceInput\" placeholder=\"Adicionar Servico\" data-i18n-ph=\"addService\" style=\"margin:0;\">\n                \u003cbutton class=\"btn-sec\" onclick=\"addService()\" data-i18n=\"add\">Adicionar\u003c/button>\n            \u003c/div>\n            \u003cbutton class=\"btn-main btn-green\" onclick=\"saveConfig()\" data-i18n=\"saveSettings\">SALVAR CONFIGURACOES\u003c/button>\n            \u003cbutton id=\"btnSeeClients\" class=\"btn-main btn-pink\" onclick=\"openBookedClientsModal()\" data-i18n=\"seeBookedClients\">VER CLIENTES MARCADOS\u003c/button>\n            \u003cbutton class=\"btn-main btn-pink\" onclick=\"showScreen('agendaCore')\" style=\"background:var(--blue);\" data-i18n=\"manageCalendar\">GERENCIAR CALENDARIO\u003c/button>\n        \u003c/div>\n\n        \u003cdiv id=\"agendaCore\" class=\"hidden card-inner\">\n            \u003cbutton id=\"btnBackEditor\" class=\"btn-sec hidden\" onclick=\"showScreen('admSection')\" style=\"width:100%; margin-bottom:15px;\" data-i18n=\"editor\">Editor\u003c/button>\n            \u003cdiv style=\"display:flex; justify-content: space-between; align-items:center; margin-bottom: 15px;\">\n                \u003cbutton class=\"btn-sec\" onclick=\"changeMonth(-1)\">&lt;\u003c/button>\n                \u003cb id=\"monthLabel\">\u003c/b>\n                \u003cbutton class=\"btn-sec\" onclick=\"changeMonth(1)\">&gt;\u003c/button>\n            \u003c/div>\n            \u003cdiv class=\"cal-grid\" id=\"admCalendar\">\u003c/div>\n\n            \u003cdiv id=\"mgmtTabsContainer\" class=\"mgmt-tabs\">\n                \u003cdiv id=\"tabManual\" class=\"mgmt-tab active\" onclick=\"switchMgmtMode('manual')\" data-i18n=\"manualMode\">Modo Manual\u003c/div>\n                \u003cdiv id=\"tabAuto\" class=\"mgmt-tab\" onclick=\"switchMgmtMode('auto')\" data-i18n=\"autoMode\">Modo Automatico\u003c/div>\n            \u003c/div>\n\n            \u003cdiv id=\"panelAuto\" class=\"auto-box hidden\">\n                \u003clabel style=\"font-size: 13px; color: var(--subtext);\" data-i18n=\"workSchedule\">Intervalo de Horario de Trabalho:\u003c/label>\n                \u003cdiv class=\"time-range-row\">\n                    \u003cinput type=\"text\" id=\"autoStart\" placeholder=\"10:00\" maxlength=\"5\">\n                    \u003cspan>\u2014\u003c/span>\n                    \u003cinput type=\"text\" id=\"autoEnd\" placeholder=\"19:00\" maxlength=\"5\">\n                \u003c/div>\n                \n                \u003clabel style=\"font-size: 13px; color: var(--subtext); margin-top: 15px; display: block;\" data-i18n=\"addExceptions\">Adicionar Excecoes (Ex: Almoco/Pausa):\u003c/label>\n                \u003cdiv style=\"display: flex; gap: 8px;\">\n                    \u003cinput type=\"text\" id=\"autoExceptStart\" placeholder=\"12:00\" maxlength=\"5\" style=\"margin-top:5px;\">\n                    \u003cinput type=\"text\" id=\"autoExceptEnd\" placeholder=\"13:00\" maxlength=\"5\" style=\"margin-top:5px;\">\n                    \u003cbutton class=\"btn-sec\" onclick=\"addException()\" style=\"margin-top:5px; padding: 0 15px;\">+\u003c/button>\n                \u003c/div>\n                \u003cdiv id=\"exceptionsContainer\" style=\"margin-bottom: 10px;\">\u003c/div>\n\n                \u003cbutton class=\"btn-main btn-green\" onclick=\"applyAutomaticSchedule()\" style=\"padding: 12px; margin-top: 10px; font-size: 14px;\" data-i18n=\"applyAuto\">APLICAR HORARIOS AUTOMATICOS\u003c/button>\n            \u003c/div>\n\n            \u003cdiv class=\"hours-grid\" id=\"admHoursList\">\u003c/div>\n            \n            \u003cbutton id=\"btnShare\" class=\"btn-main hidden\" onclick=\"shareAgenda()\" style=\"background:#f1c40f; color:#000;\" data-i18n=\"copyLink\">COPIAR LINK\u003c/button>\n        \u003c/div>\n    \u003c/div>\n\u003c/div>\n\n\u003cdiv id=\"modalBooking\" class=\"modal hidden\">\n    \u003cdiv class=\"modal-content\">\n        \u003ch3 style=\"text-align:center; color:var(--pink);\" data-i18n=\"bookTime\">Agendar Horario\u003c/h3>\n        \u003cp id=\"modalTimeLabel\" style=\"text-align:center; font-weight:bold;\">\u003c/p>\n        \u003cinput type=\"text\" id=\"clientName\" placeholder=\"Seu Nome Completo *\" data-i18n-ph=\"fullName\">\n        \u003cinput type=\"text\" id=\"clientObs\" placeholder=\"Observacoes (Obrigatorio) *\" data-i18n-ph=\"obs\">\n        \u003cselect id=\"serviceSelect\">\u003c/select>\n        \u003cbutton class=\"btn-main btn-pink\" onclick=\"confirmBooking()\" data-i18n=\"bookNow\">CONFIRMAR NO WHATSAPP\u003c/button>\n        \u003cbutton class=\"btn-sec\" style=\"width:100%; margin-top:10px;\" onclick=\"closeModals()\" data-i18n=\"cancel\">Cancelar\u003c/button>\n    \u003c/div>\n\u003c/div>\n\n\u003cdiv id=\"modalBookedClients\" class=\"modal hidden\">\n    \u003cdiv class=\"modal-clients-view\">\n        \u003cdiv class=\"clients-header\">\n            \u003cbutton class=\"btn-voltar-img\" onclick=\"closeBookedClientsModal()\" data-i18n=\"back\">VOLTAR\u003c/button>\n            \u003cdiv class=\"month-header-title\">\n                \u003cspan class=\"side-month\" onclick=\"changeMonthClients(-1)\" id=\"prevMonthClient\">\u003c/span>\n                \u003cspan class=\"active-month\" id=\"currMonthClient\">\u003c/span>\n                \u003cspan class=\"side-month\" onclick=\"changeMonthClients(1)\" id=\"nextMonthClient\">\u003c/span>\n            \u003c/div>\n            \u003cdiv style=\"width: 60px;\">\u003c/div>\n        \u003c/div>\n        \u003cdiv class=\"week-columns\">\n            \u003cdiv class=\"week-col\">\u003cdiv class=\"week-col-header\" data-i18n=\"sun\">DOMINGO\u003c/div>\u003cdiv id=\"col-0\" style=\"width:100%;\">\u003c/div>\u003c/div>\n            \u003cdiv class=\"week-col\">\u003cdiv class=\"week-col-header\" data-i18n=\"mon\">SEGUNDA\u003c/div>\u003cdiv id=\"col-1\" style=\"width:100%;\">\u003c/div>\u003c/div>\n            \u003cdiv class=\"week-col\">\u003cdiv class=\"week-col-header\" data-i18n=\"tue\">TERCA\u003c/div>\u003cdiv id=\"col-2\" style=\"width:100%;\">\u003c/div>\u003c/div>\n            \u003cdiv class=\"week-col\">\u003cdiv class=\"week-col-header\" data-i18n=\"wed\">QUARTA\u003c/div>\u003cdiv id=\"col-3\" style=\"width:100%;\">\u003c/div>\u003c/div>\n            \u003cdiv class=\"week-col\">\u003cdiv class=\"week-col-header\" data-i18n=\"thu\">QUINTA\u003c/div>\u003cdiv id=\"col-4\" style=\"width:100%;\">\u003c/div>\u003c/div>\n            \u003cdiv class=\"week-col\">\u003cdiv class=\"week-col-header\" data-i18n=\"fri\">SEXTA\u003c/div>\u003cdiv id=\"col-5\" style=\"width:100%;\">\u003c/div>\u003c/div>\n            \u003cdiv class=\"week-col\">\u003cdiv class=\"week-col-header\" data-i18n=\"sat\">SABADO\u003c/div>\u003cdiv id=\"col-6\" style=\"width:100%;\">\u003c/div>\u003c/div>\n        \u003c/div>\n    \u003c/div>\n\u003c/div>\n\n\u003cscript>\nconst firebaseConfig = { apiKey: \"AIzaSyDZcwSrA4dmQY-XKVXQi_jXyz01aZhCr1Q\", authDomain: \"mkbagenda-82701.firebaseapp.com\", databaseURL: \"https://mkbagenda-82701-default-rtdb.firebaseio.com\", projectId: \"mkbagenda-82701\", storageBucket: \"mkbagenda-82701.firebasestorage.app\", messagingSenderId: \"755222857201\", appId: \"1:755222857201:web:1aef394b22919a78b4f050\" };\nfirebase.initializeApp(firebaseConfig);\nconst db = firebase.database();\n\nconst translations = {\n    en: {\n        loading: \"Loading...\",\n        adminLogin: \"Admin Login\",\n        password: \"Password\",\n        login: \"Login\",\n        noAccount: \"No account?\",\n        createAccount: \"Create Account\",\n        newEmail: \"New Email\",\n        newPassword: \"New Password\",\n        createAndSave: \"CREATE AND SAVE\",\n        backToLogin: \"Back to Login\",\n        logout: \"Logout\",\n        confirmPhoto: \"CONFIRM PHOTO\",\n        businessName: \"Business Name\",\n        bioPlaceholder: \"Bio description...\",\n        services: \"Services\",\n        addService: \"Add Service\",\n        add: \"Add\",\n        saveSettings: \"SAVE SETTINGS\",\n        seeBookedClients: \"SEE BOOKED CLIENTS\",\n        manageCalendar: \"MANAGE CALENDAR\",\n        editor: \"Editor\",\n        manualMode: \"Manual Mode\",\n        autoMode: \"Automatic Mode\",\n        workSchedule: \"Work Schedule Interval:\",\n        addExceptions: \"Add Exception Hours (e.g. Lunch/Break):\",\n        applyAuto: \"APPLY AUTOMATIC HOURS\",\n        copyLink: \"COPY LINK\",\n        bookTime: \"Book Appointment\",\n        fullName: \"Your Full Name *\",\n        obs: \"Notes (Required) *\",\n        bookNow: \"CONFIRM ON WHATSAPP\",\n        cancel: \"Cancel\",\n        back: \"BACK\",\n        sun: \"SUNDAY\", mon: \"MONDAY\", tue: \"TUESDAY\", wed: \"WEDNESDAY\", thu: \"THURSDAY\", fri: \"FRIDAY\", sat: \"SATURDAY\",\n        occupied: \"Occupied\",\n        dayLabel: \"Day\",\n        cancelConfirm: \"Are you sure you want to unbook this time slot\",\n        deleteHourConfirm: \"Do you really want to delete this schedule\",\n        saved: \"Saved\",\n        accountCreated: \"Account created and saved!\",\n        fillEmailPass: \"Please enter email and password\",\n        emailExists: \"This email is already registered\",\n        invalidCredentials: \"Invalid email or password\",\n        autoApplied: \"Automatic hours applied\",\n        selectDayFirst: \"Please select a day on the calendar first\",\n        setStartEnd: \"Please set start and end work hours\",\n        nameRequired: \"Name is required\",\n        obsRequired: \"Notes/Observations field is required\",\n        linkCopied: \"Link copied: \"\n    },\n    pt: {\n        loading: \"Carregando...\",\n        adminLogin: \"Login de Administrador\",\n        password: \"Senha\",\n        login: \"Entrar\",\n        noAccount: \"Nao tem conta?\",\n        createAccount: \"Criar Conta\",\n        newEmail: \"Novo Email\",\n        newPassword: \"Nova Senha\",\n        createAndSave: \"CRIAR E SALVAR\",\n        backToLogin: \"Voltar para Login\",\n        logout: \"Sair\",\n        confirmPhoto: \"CONFIRMAR FOTO\",\n        businessName: \"Nome da Empresa\",\n        bioPlaceholder: \"Descricao da Bio...\",\n        services: \"Servicos\",\n        addService: \"Adicionar Servico\",\n        add: \"Adicionar\",\n        saveSettings: \"SALVAR CONFIGURACOES\",\n        seeBookedClients: \"VER CLIENTES MARCADOS\",\n        manageCalendar: \"GERENCIAR CALENDARIO\",\n        editor: \"Editor\",\n        manualMode: \"Modo Manual\",\n        autoMode: \"Modo Automatico\",\n        workSchedule: \"Intervalo de Horario de Trabalho:\",\n        addExceptions: \"Adicionar Excecoes (Ex: Almoco/Pausa):\",\n        applyAuto: \"APLICAR HORARIOS AUTOMATICOS\",\n        copyLink: \"COPIAR LINK\",\n        bookTime: \"Agendar Horario\",\n        fullName: \"Seu Nome Completo *\",\n        obs: \"Observacoes (Obrigatorio) *\",\n        bookNow: \"CONFIRMAR NO WHATSAPP\",\n        cancel: \"Cancelar\",\n        back: \"VOLTAR\",\n        sun: \"DOMINGO\", mon: \"SEGUNDA\", tue: \"TERCA\", wed: \"QUARTA\", thu: \"QUINTA\", fri: \"SEXTA\", sat: \"SABADO\",\n        occupied: \"Ocupado\",\n        dayLabel: \"Dia\",\n        cancelConfirm: \"Tem certeza que quer desmarcar este horario\",\n        deleteHourConfirm: \"Deseja realmente excluir este agendamento\",\n        saved: \"Salvo\",\n        accountCreated: \"Conta criada e salva com sucesso!\",\n        fillEmailPass: \"Preencha o email e a senha\",\n        emailExists: \"Este email ja esta cadastrado\",\n        invalidCredentials: \"Email ou senha invalidos\",\n        autoApplied: \"Horarios automaticos aplicados\",\n        selectDayFirst: \"Por favor selecione um dia no calendario primeiro\",\n        setStartEnd: \"Defina o horario de inicio e termino\",\n        nameRequired: \"O nome e obrigatorio\",\n        obsRequired: \"A observacao e obrigatoria\",\n        linkCopied: \"Link copiado: \"\n    },\n    es: {\n        loading: \"Cargando...\",\n        adminLogin: \"Iniciar Sesion Admin\",\n        password: \"Contrasena\",\n        login: \"Entrar\",\n        noAccount: \"No tienes cuenta?\",\n        createAccount: \"Crear Cuenta\",\n        newEmail: \"Nuevo Correo\",\n        newPassword: \"Nueva Contrasena\",\n        createAndSave: \"CREAR Y GUARDAR\",\n        backToLogin: \"Volver al Login\",\n        logout: \"Cerrar Sesion\",\n        confirmPhoto: \"CONFIRMAR FOTO\",\n        businessName: \"Nombre de la Empresa\",\n        bioPlaceholder: \"Descripcion de Bio...\",\n        services: \"Servicios\",\n        addService: \"Agregar Servicio\",\n        add: \"Agregar\",\n        saveSettings: \"GUARDAR CONFIGURACION\",\n        seeBookedClients: \"VER CLIENTES AGENDADOS\",\n        manageCalendar: \"GESTIONAR CALENDARIO\",\n        editor: \"Editor\",\n        manualMode: \"Modo Manual\",\n        autoMode: \"Modo Automatico\",\n        workSchedule: \"Intervalo de Horario de Trabajo:\",\n        addExceptions: \"Agregar Excepciones (Ej: Almuerzo/Pausa):\",\n        applyAuto: \"APLICAR HORARIOS AUTOMATICOS\",\n        copyLink: \"COPIAR ENLACE\",\n        bookTime: \"Reservar Cita\",\n        fullName: \"Tu Nombre Completo *\",\n        obs: \"Notas (Obligatorio) *\",\n        bookNow: \"CONFIRMAR EN WHATSAPP\",\n        cancel: \"Cancelar\",\n        back: \"VOLVER\",\n        sun: \"DOMINGO\", mon: \"LUNES\", tue: \"MARTES\", wed: \"MIERCOLES\", thu: \"JUEVES\", fri: \"VIERNES\", sat: \"SABADO\",\n        occupied: \"Ocupado\",\n        dayLabel: \"Dia\",\n        cancelConfirm: \"Esta seguro de que desea cancelar esta cita\",\n        deleteHourConfirm: \"De verdad quieres eliminar esta cita\",\n        saved: \"Guardado\",\n        accountCreated: \"Cuenta creada y guardada!\",\n        fillEmailPass: \"Ingresa correo y contrasena\",\n        emailExists: \"Este correo ya esta registrado\",\n        invalidCredentials: \"Correo o contrasena invalidos\",\n        autoApplied: \"Horarios automaticos aplicados\",\n        selectDayFirst: \"Selecciona primero un dia en el calendario\",\n        setStartEnd: \"Establece el horario de inicio y fin\",\n        nameRequired: \"El nombre es obligatorio\",\n        obsRequired: \"La observacion es obligatoria\",\n        linkCopied: \"Enlace copiado: \"\n    }\n};\n\nlet userLang = (navigator.language || navigator.userLanguage || 'en').substring(0, 2);\nif (!translations[userLang]) userLang = 'en';\n\nfunction t(key) { return translations[userLang][key] || key; }\n\nfunction applyTranslations() {\n    document.querySelectorAll('[data-i18n]').forEach(el => {\n        const key = el.getAttribute('data-i18n');\n        if (translations[userLang][key]) el.innerText = translations[userLang][key];\n    });\n    document.querySelectorAll('[data-i18n-ph]').forEach(el => {\n        const key = el.getAttribute('data-i18n-ph');\n        if (translations[userLang][key]) el.placeholder = translations[userLang][key];\n    });\n}\n\nlet agendaMaster = {}, customLabels = {}, activeDay = null, tempHour = null, myPhone = \"\", services = [], loggedUser = null, userToken = null, isClientMode = false, base64Image = \"\";\nlet currentTimezone = 'America/Sao_Paulo';\nlet curMonth = new Date().getMonth(), curYear = new Date().getFullYear();\nlet clientViewMonth = new Date().getMonth(), clientViewYear = new Date().getFullYear();\nlet currentZoom = 1, imgPosX = 0, imgPosY = 0, isDragging = false, startX, startY;\nlet currentMgmtMode = 'manual', currentExceptions = [];\n\nfunction formatClientToken(rawTokenOrUid) {\n    const match = String(rawTokenOrUid || \"\").match(/(\\d+)/);\n    const xxx = match ? match[1] : String(Math.floor(1000 + Math.random() * 9000));\n    return `MKB-${xxx}`;\n}\n\nfunction getBrasiliaDate() {\n    const now = new Date();\n    const str = now.toLocaleString(\"en-US\", { timeZone: currentTimezone });\n    return new Date(str);\n}\n\nfunction showScreen(id) {\n    document.querySelectorAll('.card-inner').forEach(el => el.classList.add('hidden'));\n    document.getElementById(id).classList.remove('hidden');\n    if(id === 'agendaCore') {\n        if(!isClientMode) {\n            document.getElementById('btnShare').classList.remove('hidden');\n            document.getElementById('btnBackEditor').classList.remove('hidden');\n            document.getElementById('mgmtTabsContainer').classList.remove('hidden');\n        } else {\n            document.getElementById('mgmtTabsContainer').classList.add('hidden');\n            document.getElementById('panelAuto').classList.add('hidden');\n        }\n    }\n}\n\nfunction switchMgmtMode(mode) {\n    currentMgmtMode = mode;\n    document.getElementById('tabManual').classList.toggle('active', mode === 'manual');\n    document.getElementById('tabAuto').classList.toggle('active', mode === 'auto');\n    document.getElementById('panelAuto').classList.toggle('hidden', mode !== 'auto');\n}\n\nfunction addException() {\n    const start = document.getElementById('autoExceptStart').value.trim();\n    const end = document.getElementById('autoExceptEnd').value.trim();\n    if(start && end) {\n        currentExceptions.push({ start, end });\n        document.getElementById('autoExceptStart').value = '';\n        document.getElementById('autoExceptEnd').value = '';\n        renderExceptions();\n    }\n}\n\nfunction removeException(index) {\n    currentExceptions.splice(index, 1);\n    renderExceptions();\n}\n\nfunction renderExceptions() {\n    const container = document.getElementById('exceptionsContainer');\n    container.innerHTML = '';\n    currentExceptions.forEach((exc, idx) => {\n        container.innerHTML += `\u003cdiv class=\"exception-pill\">${exc.start} - ${exc.end} \u003cspan onclick=\"removeException(${idx})\">x\u003c/span>\u003c/div>`;\n    });\n}\n\nfunction applyAutomaticSchedule() {\n    if(!activeDay) return alert(t('selectDayFirst'));\n    const startStr = document.getElementById('autoStart').value.trim();\n    const endStr = document.getElementById('autoEnd').value.trim();\n    \n    if(!startStr || !endStr) return alert(t('setStartEnd'));\n\n    if(!agendaMaster['Master']) agendaMaster['Master'] = {};\n    if(!agendaMaster['Master'][activeDay]) agendaMaster['Master'][activeDay] = {};\n\n    const convertMin = (str) => {\n        const [h, m] = str.split(':').map(Number);\n        return (h * 60) + (m || 0);\n    };\n\n    const startMin = convertMin(startStr);\n    const endMin = convertMin(endStr);\n\n    for(let i = 5; i \u003c= 23; i++) {\n        for(let m = 0; m \u003c 60; m += 30) {\n            const h = `${i \u003c 10 ? '0'+i : i}:${m === 0 ? '00' : m}`;\n            const currentMin = (i * 60) + m;\n\n            if(currentMin >= startMin && currentMin \u003c= endMin) {\n                let isException = false;\n                for(let exc of currentExceptions) {\n                    if(currentMin >= convertMin(exc.start) && currentMin \u003c= convertMin(exc.end)) {\n                        isException = true;\n                        break;\n                    }\n                }\n                \n                if(!isException) {\n                    if(!agendaMaster['Master'][activeDay][h] || !agendaMaster['Master'][activeDay][h].cliente) {\n                        agendaMaster['Master'][activeDay][h] = { s: \"OPEN\" };\n                    }\n                } else {\n                    if(agendaMaster['Master'][activeDay][h] && !agendaMaster['Master'][activeDay][h].cliente) {\n                        delete agendaMaster['Master'][activeDay][h];\n                    }\n                }\n            }\n        }\n    }\n\n    db.ref('users/'+loggedUser).update({agenda: agendaMaster}).then(() => {\n        alert(t('autoApplied'));\n        updateUI();\n    });\n}\n\nfunction initPhotoEditor(input) {\n    if (input.files && input.files[0]) {\n        const reader = new FileReader();\n        reader.onload = e => {\n            const img = document.getElementById('imageToCrop');\n            img.src = e.target.result;\n            img.onload = () => {\n                const editorEl = document.getElementById('photoEditor');\n                editorEl.style.display = 'block';\n                editorEl.classList.add('active');\n                document.getElementById('editorTools').classList.remove('hidden');\n                document.getElementById('imgPreview').classList.add('hidden');\n                currentZoom = 1; imgPosX = 0; imgPosY = 0;\n                applyImgTransform();\n            };\n        };\n        reader.readAsDataURL(input.files[0]);\n    }\n}\nfunction adjustZoom(val) { currentZoom = Math.max(0.1, currentZoom + val); applyImgTransform(); }\nfunction applyImgTransform() {\n    const img = document.getElementById('imageToCrop');\n    img.style.transform = `translate(-50%, -50%) translate(${imgPosX}px, ${imgPosY}px) scale(${currentZoom})`;\n}\n\nconst editor = document.getElementById('photoEditor');\nfunction dragStart(e) {\n    if (!editor.classList.contains('active')) return;\n    isDragging = true;\n    const clientX = e.touches ? e.touches[0].clientX : e.clientX;\n    const clientY = e.touches ? e.touches[0].clientY : e.clientY;\n    startX = clientX - imgPosX;\n    startY = clientY - imgPosY;\n}\nfunction dragMove(e) {\n    if(!isDragging) return;\n    if(e.cancelable) e.preventDefault();\n    const clientX = e.touches ? e.touches[0].clientX : e.clientX;\n    const clientY = e.touches ? e.touches[0].clientY : e.clientY;\n    imgPosX = clientX - startX;\n    imgPosY = clientY - startY;\n    applyImgTransform();\n}\nfunction dragEnd() { isDragging = false; }\n\neditor.addEventListener('mousedown', dragStart);\neditor.addEventListener('touchstart', dragStart, {passive: true});\nwindow.addEventListener('mousemove', dragMove);\nwindow.addEventListener('touchmove', dragMove, {passive: false});\nwindow.addEventListener('mouseup', dragEnd);\nwindow.addEventListener('touchend', dragEnd);\n\nfunction confirmCrop() {\n    const canvas = document.createElement('canvas');\n    const ctx = canvas.getContext('2d');\n    canvas.width = 500; canvas.height = 500;\n    const img = document.getElementById('imageToCrop');\n    ctx.fillStyle = \"#000\"; ctx.fillRect(0,0,500,500);\n    const scaleFactor = 500 / 300;\n    const drawWidth = img.naturalWidth * currentZoom * scaleFactor;\n    const drawHeight = img.naturalHeight * currentZoom * scaleFactor;\n    const x = 250 + (imgPosX * scaleFactor) - (drawWidth / 2);\n    const y = 250 + (imgPosY * scaleFactor) - (drawHeight / 2);\n    ctx.drawImage(img, x, y, drawWidth, drawHeight);\n    base64Image = canvas.toDataURL('image/jpeg', 0.9);\n    document.getElementById('imgPreview').src = base64Image;\n    document.getElementById('imgPreview').classList.remove('hidden');\n    \n    const editorEl = document.getElementById('photoEditor');\n    editorEl.style.display = 'none';\n    editorEl.classList.remove('active');\n    document.getElementById('editorTools').classList.add('hidden');\n}\n\nasync function createAndSaveAccount() {\n    const e = document.getElementById('regEmail').value.trim().toLowerCase();\n    const p = document.getElementById('regPass').value;\n\n    if (!e || !p) return alert(t('fillEmailPass'));\n\n    const uid = e.replace(/\\./g, '_');\n    const snap = await db.ref('accounts/' + uid).get();\n\n    if (snap.exists()) {\n        return alert(t('emailExists'));\n    }\n\n    await db.ref('accounts/' + uid).set({\n        email: e,\n        password: p,\n        createdAt: Date.now()\n    });\n\n    document.getElementById('regEmail').value = \"\";\n    document.getElementById('regPass').value = \"\";\n\n    loggedUser = uid;\n    localStorage.setItem('mkb_user', e);\n    alert(t('accountCreated'));\n    await checkToken(loggedUser);\n    showScreen('admSection');\n}\n\nasync function login() {\n    const e = document.getElementById('email').value.trim().toLowerCase();\n    const p = document.getElementById('pass').value;\n\n    if (!e || !p) return alert(t('fillEmailPass'));\n\n    const uid = e.replace(/\\./g, '_');\n    const accSnap = await db.ref('accounts/' + uid).get();\n    const fallbackUsers = { \"netosolucoes12@gmail.com\": \"jworg445566\", \"sarajanemkb@gmail.com\": \"jworg445566\" };\n\n    const isValidDb = accSnap.exists() && accSnap.val().password === p;\n    const isValidFallback = fallbackUsers[e] === p;\n\n    if (isValidDb || isValidFallback) {\n        loggedUser = uid;\n        localStorage.setItem('mkb_user', e);\n        await checkToken(loggedUser);\n        showScreen('admSection');\n    } else {\n        alert(t('invalidCredentials'));\n    }\n}\n\nasync function checkToken(uid) {\n    const snap = await db.ref('tokens/'+uid).get();\n    const formattedToken = snap.exists() ? formatClientToken(snap.val()) : formatClientToken(uid);\n    userToken = formattedToken;\n    await db.ref('tokens/'+uid).set(userToken);\n    await db.ref('tokenMap/'+userToken).set(uid);\n    loadData(uid);\n    document.getElementById('tokenDisplay').innerText = userToken;\n}\n\nfunction loadData(uid) {\n    db.ref('users/'+uid).on('value', s => {\n        const d = s.val() || {}; agendaMaster = d.agenda || {}; myPhone = d.phone || \"\"; services = d.services || [];\n        customLabels = d.customLabels || {};\n        base64Image = d.profilePhoto || \"\";\n        currentTimezone = d.timezone || 'America/Sao_Paulo';\n        document.getElementById('displayPhoto').src = base64Image || \"https://via.placeholder.com/400\";\n        document.getElementById('displayBio').innerText = d.profileBio || \"\";\n        document.getElementById('empresaTitle').innerText = d.companyName || \"Agenda\";\n        if(!isClientMode) {\n            document.getElementById('companyNameInput').value = d.companyName || \"\";\n            document.getElementById('myPhone').value = myPhone;\n            document.getElementById('bioInput').value = d.profileBio || \"\";\n            document.getElementById('timezoneSelect').value = currentTimezone;\n            if(base64Image) document.getElementById('imgPreview').src = base64Image;\n            renderServicesEditor();\n        }\n        updateUI();\n    });\n}\n\nfunction renderServicesEditor() {\n    const list = document.getElementById('servicesList'); list.innerHTML = \"\";\n    services.forEach((s, i) => { list.innerHTML += `\u003cdiv style=\"display:flex; justify-content:space-between; margin-top:5px; padding:10px; background:var(--item-bg); border-radius:10px;\">${s} \u003cspan onclick=\"removeService(${i})\" style=\"color:red; cursor:pointer;\">x\u003c/span>\u003c/div>`; });\n}\nfunction addService() { const v = document.getElementById('newServiceInput').value; if(v){services.push(v); document.getElementById('newServiceInput').value=\"\"; renderServicesEditor();} }\nfunction removeService(i) { services.splice(i,1); renderServicesEditor(); }\nfunction saveConfig() { \n    db.ref('users/'+loggedUser).update({ \n        companyName: document.getElementById('companyNameInput').value, \n        phone: document.getElementById('myPhone').value, \n        profileBio: document.getElementById('bioInput').value, \n        profilePhoto: base64Image, \n        services: services,\n        timezone: document.getElementById('timezoneSelect').value\n    }).then(() => alert(t('saved'))); \n}\n\nfunction renderCalendar() {\n    const grid = document.getElementById('admCalendar'); grid.innerHTML = \"\";\n    document.getElementById('monthLabel').innerText = `${new Intl.DateTimeFormat(userLang, {month:'long'}).format(new Date(curYear, curMonth))} / ${curYear}`;\n    const days = new Date(curYear, curMonth+1, 0).getDate();\n    \n    const hoje = getBrasiliaDate();\n    hoje.setHours(0,0,0,0);\n\n    for(let d=1; d\u003c=days; d++) {\n        const k = `${d}-${curMonth+1}-${curYear}`;\n        const dataFoco = new Date(curYear, curMonth, d);\n        dataFoco.setHours(0,0,0,0);\n\n        const has = agendaMaster['Master']?.[k];\n        const isPast = dataFoco \u003c hoje;\n        \n        const div = document.createElement('div');\n        let classes = `day ${activeDay === k ? 'selected' : ''} ${has ? 'has-hours' : ''}`;\n\n        if(isPast) {\n            classes += \" past-day\";\n            if(isClientMode) {\n                classes += \" client-disabled\";\n            }\n        }\n\n        div.className = classes;\n        div.onclick = () => { \n            if(isClientMode && isPast) return;\n            activeDay = k; \n            updateUI(); \n        };\n        \n        div.innerText = d; \n        grid.appendChild(div);\n    }\n}\n\nfunction editHourLabel(originalHour) {\n    const atualLabel = customLabels[originalHour] || originalHour;\n    const novoLabel = prompt(`Edit label for ${originalHour}`, atualLabel);\n    if (novoLabel !== null && novoLabel.trim() !== \"\") {\n        customLabels[originalHour] = novoLabel.trim();\n        db.ref('users/'+loggedUser).update({ customLabels: customLabels }).then(() => {\n            updateUI();\n        });\n    }\n}\n\nfunction renderHours() {\n    const grid = document.getElementById('admHoursList'); grid.innerHTML = \"\";\n    const dayData = agendaMaster['Master']?.[activeDay] || {};\n    \n    const agora = getBrasiliaDate();\n    const [diaAtivo, mesAtivo, anoAtivo] = activeDay.split('-').map(Number);\n\n    for(let i = 5; i \u003c= 23; i++) {\n        for(let m = 0; m \u003c 60; m += 30) {\n            const h = `${i \u003c 10 ? '0'+i : i}:${m === 0 ? '00' : m}`;\n            const info = dayData[h];\n            const labelExibido = customLabels[h] || h;\n\n            const [horaH, minH] = h.split(':').map(Number);\n            const horaLimite = new Date(anoAtivo, mesAtivo - 1, diaAtivo, horaH, minH, 0, 0);\n            const isHourPast = agora > horaLimite;\n\n            if(isClientMode && (!info || info.s !== \"OPEN\") && !info?.cliente) {\n                continue;\n            }\n\n            const p = document.createElement('div');\n            let hourClass = `h-pill ${info ? (info.cliente ? 'booked' : 'active') : ''}`;\n\n            if(isHourPast) {\n                hourClass += \" past-hour\";\n                if(isClientMode) {\n                    hourClass += \" client-disabled\";\n                }\n            }\n\n            p.className = hourClass;\n            \n            let content = `\u003cb>${labelExibido}\u003c/b>`;\n            \n            if(!isClientMode) {\n                if(info?.cliente) {\n                    content += `\u003cdiv style=\"font-size:12px\">${info.cliente} \u003cbutton class=\"btn-red\" onclick=\"cancelBooking('${h}')\">CANCELAR\u003c/button>\u003c/div>`;\n                } else {\n                    content += `\u003cbutton class=\"btn-edit-hour\" onclick=\"event.stopPropagation(); editHourLabel('${h}')\">Editar\u003c/button>`;\n                }\n            } else if(info?.cliente) {\n                content += `\u003cdiv style=\"font-size:12px; color: var(--green);\">${t('occupied')}\u003c/div>`;\n            }\n            \n            p.innerHTML = content;\n            p.onclick = (e) => {\n                if(e.target.tagName === 'BUTTON') return;\n                if(isClientMode && isHourPast) return;\n\n                tempHour = h;\n                if(isClientMode) {\n                    if(info && !info.cliente) {\n                        document.getElementById('serviceSelect').innerHTML = services.map(s => `\u003coption value=\"${s}\">${s}\u003c/option>`).join('');\n                        document.getElementById('modalBooking').classList.remove('hidden');\n                    }\n                } else {\n                    if(!agendaMaster['Master']) agendaMaster['Master'] = {};\n                    if(!agendaMaster['Master'][activeDay]) agendaMaster['Master'][activeDay] = {};\n                    \n                    if (info && info.cliente) {\n                        const certeza = confirm(t('cancelConfirm'));\n                        if (certeza) {\n                            delete agendaMaster['Master'][activeDay][h];\n                            db.ref('users/'+loggedUser).update({agenda: agendaMaster});\n                        }\n                    } else {\n                        if(info) delete agendaMaster['Master'][activeDay][h];\n                        else agendaMaster['Master'][activeDay][h] = {s:\"OPEN\"};\n                        db.ref('users/'+loggedUser).update({agenda: agendaMaster});\n                    }\n                }\n            };\n            grid.appendChild(p);\n        }\n    }\n}\n\nfunction confirmBooking() {\n    const n = document.getElementById('clientName').value.trim();\n    const o = document.getElementById('clientObs').value.trim();\n    const s = document.getElementById('serviceSelect').value;\n\n    if(!n) return alert(t('nameRequired'));\n    if(!o) return alert(t('obsRequired'));\n\n    const labelWhatsapp = customLabels[tempHour] || tempHour;\n    const mensagemWhatsapp = `*Novo Agendamento*\\n\\n` +\n                             `*Cliente:* ${n}\\n` +\n                             `*Servico:* ${s}\\n` +\n                             `*Data:* ${activeDay}\\n` +\n                             `*Horario:* ${labelWhatsapp}\\n` +\n                             `*Observacao:* ${o}`;\n\n    const urlWhatsapp = `https://wa.me/${myPhone}?text=${encodeURIComponent(mensagemWhatsapp)}`;\n\n    if(!agendaMaster['Master']) agendaMaster['Master'] = {};\n    if(!agendaMaster['Master'][activeDay]) agendaMaster['Master'][activeDay] = {};\n    \n    agendaMaster['Master'][activeDay][tempHour] = { cliente: n, obs: o, servico: s, s: \"BOOKED\" };\n    \n    db.ref('users/'+loggedUser).update({agenda: agendaMaster}).then(() => {\n        closeModals();\n        window.location.href = urlWhatsapp;\n    });\n}\n\nfunction cancelBooking(h) { \n    if(confirm(t('deleteHourConfirm'))) { \n        agendaMaster['Master'][activeDay][h] = {s:\"OPEN\"}; \n        db.ref('users/'+loggedUser).update({agenda: agendaMaster}); \n    } \n}\n\nfunction openBookedClientsModal() {\n    const now = getBrasiliaDate();\n    clientViewMonth = now.getMonth();\n    clientViewYear = now.getFullYear();\n    document.getElementById('modalBookedClients').classList.remove('hidden');\n    renderBookedClientsView();\n}\n\nfunction closeBookedClientsModal() {\n    document.getElementById('modalBookedClients').classList.add('hidden');\n}\n\nfunction changeMonthClients(dir) {\n    clientViewMonth += dir;\n    if(clientViewMonth > 11) { clientViewMonth = 0; clientViewYear++; }\n    if(clientViewMonth \u003c 0) { clientViewMonth = 11; clientViewYear--; }\n    renderBookedClientsView();\n}\n\nfunction renderBookedClientsView() {\n    const formatMonth = (m, y) => new Intl.DateTimeFormat(userLang, { month: 'long' }).format(new Date(y, m));\n    \n    let prevIdx = (clientViewMonth - 1 + 12) % 12;\n    let prevYear = clientViewMonth === 0 ? clientViewYear - 1 : clientViewYear;\n    let nextIdx = (clientViewMonth + 1) % 12;\n    let nextYear = clientViewMonth === 11 ? clientViewYear + 1 : clientViewYear;\n    \n    document.getElementById('prevMonthClient').innerText = formatMonth(prevIdx, prevYear);\n    document.getElementById('currMonthClient').innerText = `${formatMonth(clientViewMonth, clientViewYear)} ${clientViewYear}`;\n    document.getElementById('nextMonthClient').innerText = formatMonth(nextIdx, nextYear);\n    \n    for(let i=0; i\u003c7; i++) {\n        document.getElementById(`col-${i}`).innerHTML = \"\";\n    }\n    \n    const daysInMonth = new Date(clientViewYear, clientViewMonth + 1, 0).getDate();\n    const masterObj = agendaMaster['Master'] || {};\n    \n    let clientEntriesByCol = { 0: [], 1: [], 2: [], 3: [], 4: [], 5: [], 6: [] };\n\n    for(let d = 1; d \u003c= daysInMonth; d++) {\n        const key = `${d}-${clientViewMonth+1}-${clientViewYear}`;\n        const dayData = masterObj[key];\n        \n        if(dayData) {\n            const dateObj = new Date(clientViewYear, clientViewMonth, d);\n            const dayOfWeek = dateObj.getDay();\n            \n            Object.keys(dayData).forEach(hour => {\n                const item = dayData[hour];\n                if(item && item.cliente) {\n                    const labelHour = customLabels[hour] || hour;\n                    clientEntriesByCol[dayOfWeek].push({\n                        day: d,\n                        hourKey: hour,\n                        labelHour: labelHour,\n                        client: item.cliente,\n                        service: item.servico || '',\n                        obs: item.obs || ''\n                    });\n                }\n            });\n        }\n    }\n\n    for(let col = 0; col \u003c 7; col++) {\n        clientEntriesByCol[col].sort((a, b) => {\n            if (b.day !== a.day) return b.day - a.day;\n            return b.hourKey.localeCompare(a.hourKey);\n        });\n\n        const colDiv = document.getElementById(`col-${col}`);\n        if(colDiv) {\n            clientEntriesByCol[col].forEach(item => {\n                colDiv.innerHTML += `\n                    \u003cdiv class=\"client-entry\">\n                        \u003cb>${t('dayLabel')} ${item.day} (${item.labelHour})\u003c/b>\u003cbr>\n                        ${item.client}\u003cbr>\n                        \u003csmall>${item.service}\u003c/small>\n                        ${item.obs ? `\u003cbr>\u003csmall style=\"color:var(--subtext);\">Obs: ${item.obs}\u003c/small>` : ''}\n                    \u003c/div>\n                `;\n            });\n        }\n    }\n}\n\nfunction updateUI() { renderCalendar(); if(activeDay) renderHours(); }\nfunction logout() { localStorage.clear(); location.reload(); }\nfunction closeModals() { \n    document.getElementById('clientName').value = \"\";\n    document.getElementById('clientObs').value = \"\";\n    document.getElementById('modalBooking').classList.add('hidden'); \n}\nfunction changeMonth(v) { curMonth += v; renderCalendar(); }\n\nfunction shareAgenda() { \n    const finalToken = formatClientToken(userToken || loggedUser);\n    const shareUrl = `https://mkb-agenda.github.io/?id=${finalToken}`;\n    navigator.clipboard.writeText(shareUrl).then(() => alert(t('linkCopied') + shareUrl)); \n}\n\nwindow.onload = async () => {\n    applyTranslations();\n    const id = new URLSearchParams(window.location.search).get('id');\n    const savedUser = localStorage.getItem('mkb_user');\n\n    if(id) {\n        isClientMode = true;\n        document.getElementById('clientProfileBox').classList.remove('hidden');\n        const snap = await db.ref('tokenMap/'+id).get();\n        if(snap.exists()) {\n            loggedUser = snap.val();\n            loadData(loggedUser);\n            showScreen('agendaCore');\n        } else {\n            alert(\"Agenda nao encontrada\");\n        }\n    } else if(savedUser) {\n        loggedUser = savedUser.replace(/\\./g, '_');\n        await checkToken(loggedUser);\n        showScreen('admSection');\n    } else {\n        document.getElementById('profLogin').classList.remove('hidden');\n    }\n};\n\u003c/script>\n\u003c/body>\n\u003c/html>";
+
+    function openMkAgenda() {
+      const frame = document.getElementById('mk-agenda-frame');
+      if (frame) {
+        frame.srcdoc = MK_AGENDA_APP_HTML;
+      }
+      openModal('modal-mk-agenda');
+    }
+
+    function closeMkAgenda() {
+      const frame = document.getElementById('mk-agenda-frame');
+      if (frame) {
+        frame.removeAttribute('srcdoc');
+        frame.src = 'about:blank';
+      }
+      closeModal('modal-mk-agenda');
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) {
+      if (id === 'modal-mk-agenda') {
+        const frame = document.getElementById('mk-agenda-frame');
+        if (frame) {
+          frame.removeAttribute('srcdoc');
+          frame.src = 'about:blank';
+        }
+      }
+      document.getElementById(id).style.display = 'none';
+    }
+    function closeModalOnBackdrop(e, id) { if (e.target.id === id) closeModal(id); }
+
+    function switchView(view) {
+      document.querySelectorAll('.dock-item').forEach(b => b.classList.remove('active'));
+      const active = document.getElementById(`nav-${view}`);
+      if (active) active.classList.add('active');
+
+      const isMobile = window.innerWidth <= 768;
+      const inbox = document.getElementById('inbox-panel');
+      const board = document.getElementById('board-view');
+      const home = document.getElementById('home-view');
+
+      home.style.display = 'none';
+
+      if (isMobile) {
+        inbox.classList.remove('mobile-active');
+        board.classList.add('mobile-hidden');
+        if (view === 'inbox') inbox.classList.add('mobile-active');
+        else if (view === 'board') board.classList.remove('mobile-hidden');
+        else if (view === 'home') { home.style.display = 'block'; renderHomeStats(); }
+      } else {
+        inbox.style.display = 'flex';
+        board.style.display = 'none';
+        if (view === 'board' || view === 'inbox') board.style.display = 'flex';
+        else if (view === 'home') { home.style.display = 'block'; renderHomeStats(); }
+      }
+    }
+
+    function filterCards(q) {
+      searchQuery = q.trim().toLowerCase();
+      renderInbox();
+      renderLists();
+    }
+
+    function toggleLabelFilter() {
+      onlyLabeledFilter = !onlyLabeledFilter;
+      renderInbox();
+      renderLists();
+    }
+
+    function matchesFilter(card) {
+      if (onlyLabeledFilter && !card.color) return false;
+      if (!searchQuery) return true;
+      return card.title.toLowerCase().includes(searchQuery) ||
+             (card.desc && card.desc.toLowerCase().includes(searchQuery));
+    }
+
+    function renderHomeStats() {
+      const box = document.getElementById('home-stats');
+      if (!box) return;
+      const evCount = (appData.calendarEvents || []).length;
+      let html = `
+        <div style="background:#1c1c24; padding:14px; border-radius:12px;">
+          <div style="font-size:0.72rem; color:#c084fc; font-weight:700;">CAIXA DE ENTRADA</div>
+          <div style="font-size:1.6rem; font-weight:800; margin-top:4px;">${appData.inbox.length}</div>
+        </div>
+        <div style="background:#1c1c24; padding:14px; border-radius:12px;">
+          <div style="font-size:0.72rem; color:#60a5fa; font-weight:700;">CALENDÁRIO</div>
+          <div style="font-size:1.6rem; font-weight:800; margin-top:4px;">${evCount}</div>
+        </div>
+      `;
+      appData.lists.forEach(l => {
+        html += `<div style="background:#1c1c24; padding:14px; border-radius:12px;"><div style="font-size:0.72rem; color:var(--text-muted); font-weight:700;">${escapeHTML(l.title.toUpperCase())}</div><div style="font-size:1.6rem; font-weight:800; margin-top:4px;">${l.cards.length}</div></div>`;
+      });
+      box.innerHTML = html;
+    }
+
+    /* ================= CALCULADORA ================= */
+    function calcAppend(v) {
+      if (calcExpr === '0' && v !== '.') calcExpr = v;
+      else calcExpr += v;
+      document.getElementById('calc-display').value = calcExpr;
+    }
+    function calcClear() { calcExpr = '0'; document.getElementById('calc-display').value = '0'; }
+    function calcBack() {
+      calcExpr = calcExpr.length > 1 ? calcExpr.slice(0, -1) : '0';
+      document.getElementById('calc-display').value = calcExpr;
+    }
+    function calcSolve() {
+      try {
+        calcExpr = Function('"use strict";return (' + calcExpr + ')')().toString();
+        document.getElementById('calc-display').value = calcExpr;
+      } catch {
+        document.getElementById('calc-display').value = 'Erro';
+        calcExpr = '0';
+      }
+    }
+
+    /* ================= FINANÇAS ================= */
+    async function addFinanceItem() {
+      const desc = document.getElementById('fin-desc').value.trim() || 'Lançamento';
+      const val = parseFloat(document.getElementById('fin-val').value);
+      const type = document.getElementById('fin-type').value;
+      if (isNaN(val)) return;
+      appData.finance.unshift({
+        id: 'f-' + Date.now(),
+        desc,
+        val: type === 'in' ? Math.abs(val) : -Math.abs(val)
+      });
+      document.getElementById('fin-desc').value = '';
+      document.getElementById('fin-val').value = '';
+      renderFinance();
+      await saveData();
+    }
+
+    async function removeFinanceItem(id) {
+      appData.finance = appData.finance.filter(f => f.id !== id);
+      renderFinance();
+      await saveData();
+    }
+
+    function renderFinance() {
+      const list = document.getElementById('fin-list');
+      if (!list) return;
+      let inc = 0, out = 0;
+      list.innerHTML = (appData.finance || []).map(f => {
+        if (f.val >= 0) inc += f.val; else out += Math.abs(f.val);
+        return `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#111115; padding:8px 10px; border-radius:8px; font-size:0.8rem;">
+            <span>${escapeHTML(f.desc)}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <strong style="color:${f.val >= 0 ? '#4ade80' : '#f87171'};">${f.val >= 0 ? '+' : ''}R$ ${f.val.toFixed(2)}</strong>
+              <button class="btn-ghost" style="padding:0 4px; color:#f87171;" onclick="removeFinanceItem('${f.id}')">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('fin-in').innerText = `R$ ${inc.toFixed(2)}`;
+      document.getElementById('fin-out').innerText = `R$ ${out.toFixed(2)}`;
+      document.getElementById('fin-bal').innerText = `R$ ${(inc - out).toFixed(2)}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+  </script>
+<div id="nv-tour" role="dialog" aria-modal="true" aria-labelledby="nv-title"><div class="nv-panel">
+<div style="display:flex;align-items:center;justify-content:space-between"><svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="17" fill="#7c3aed"/><path d="M17 46V18L43 46V18" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="4" fill="#ddd6fe"/></svg><button class="btn-ghost" onclick="nvCloseTour()" aria-label="Fechar tutorial">✕</button></div>
+<progress id="nv-progress"></progress><small id="nv-count"></small><h2 id="nv-title"></h2><p id="nv-text"></p>
+<label class="nv-check"><input type="checkbox" id="nv-hide"> Não mostrar novamente neste navegador</label>
+<div class="nv-actions"><button class="btn-ghost" onclick="nvCloseTour()">Pular</button><button class="btn-ghost" id="nv-prev" onclick="nvStep(-1)">Anterior</button><button class="nv-help" id="nv-next" onclick="nvStep(1)">Próximo</button></div></div></div><script>
+const nvSteps = [["Bem-vindo ao Netovio!", "Organize o presente, planeje o futuro. Conheça as ferramentas do seu espaço de trabalho. Você pode pular este guia e voltar pelo botão Tutorial."], ["📥 Caixa de entrada", "Digite uma tarefa rápida e pressione Enter. Arraste cartões entre a caixa de entrada e as listas para organizar suas prioridades."], ["💬 Canais", "Clique em Gmail, WhatsApp, Instagram ou Facebook para abrir o serviço em outra janela. Registre manualmente as tarefas que surgirem nessas conversas."], ["📋 Cartões e listas", "Use Hoje, Esta semana e Mais tarde ou crie novas listas. Clique em adicionar cartão, escreva a tarefa e salve. Arraste cartões entre listas."], ["🎨 Detalhes dos cartões", "Abra um cartão para editar título, descrição, etiqueta, lista e data. Você também pode adicionar imagens e vídeos. Clique em Salvar para concluir."], ["🔎 Pesquisa e filtros", "Digite na barra de pesquisa para localizar cartões pelo título ou descrição. O botão de filtro permite mostrar apenas cartões com etiqueta. Clique no título do quadro para renomeá-lo."], ["📅 Calendário", "Abra Calendário, escolha um dia, digite o compromisso e selecione o horário. Clique em Salvar no Calendário. Consulte também os cartões com data."], ["🏠 Início", "Abra Início para conferir a quantidade de cartões em cada lista, tarefas na caixa de entrada e compromissos do calendário."], ["🧮 Calculadora", "Abra Calculadora e use os números e operações. Pressione = para obter o resultado, C para limpar ou a seta para apagar o último caractere."], ["💰 Finanças", "Informe a descrição e o valor, selecione Entrada ou Saída e clique em +. Acompanhe os totais e o saldo. Use ✕ para remover um lançamento."], ["🔗 Mk Agenda", "Clique em Mk Agenda para abrir o aplicativo integrado em uma janela dentro do Netovio. Feche pelo ✕ para retornar ao seu quadro."], ["Tudo pronto!", "Comece criando seu primeiro cartão. Para sair da conta, clique no seu @. Você pode reabrir este guia pelo botão Tutorial sempre que precisar."]];
+let nvIndex=0;
+function nvKey(){return 'netovio.tutorial.v1.'+(currentHandle||'guest');}
+function nvHidden(){try{return localStorage.getItem(nvKey())==='1';}catch(e){return false;}}
+function nvOpenTour(){if(!currentHandle)return;nvIndex=0;document.getElementById('nv-hide').checked=nvHidden();document.getElementById('nv-tour').style.display='flex';nvRender();}
+function nvRender(){const step=nvSteps[nvIndex];document.getElementById('nv-title').textContent=step[0];document.getElementById('nv-text').textContent=step[1];document.getElementById('nv-count').textContent=(nvIndex+1)+' de '+nvSteps.length;const p=document.getElementById('nv-progress');p.max=nvSteps.length;p.value=nvIndex+1;document.getElementById('nv-prev').disabled=nvIndex===0;document.getElementById('nv-next').textContent=nvIndex===nvSteps.length-1?'Concluir':'Próximo';}
+function nvCloseTour(){try{if(document.getElementById('nv-hide').checked)localStorage.setItem(nvKey(),'1');else localStorage.removeItem(nvKey());}catch(e){}document.getElementById('nv-tour').style.display='none';}
+function nvStep(delta){if(nvIndex+delta>=nvSteps.length){nvCloseTour();return;}nvIndex=Math.max(0,nvIndex+delta);nvRender();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('nv-tour').style.display==='flex')nvCloseTour();});
+</script>
+</body>
+</html>
